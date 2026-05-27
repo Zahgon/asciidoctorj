@@ -4,11 +4,9 @@ import org.asciidoctor.jruby.ast.impl.ContentNodeImpl;
 import org.asciidoctor.jruby.ast.impl.NodeConverter;
 import org.jruby.RubyArray;
 import org.jruby.runtime.builtin.IRubyObject;
-
 import java.util.AbstractList;
 import java.util.ArrayList;
 import java.util.Collection;
-
 
 public class RubyBlockListDecorator<T> extends AbstractList<T> {
 
@@ -20,36 +18,27 @@ public class RubyBlockListDecorator<T> extends AbstractList<T> {
 
     @Override
     public int size() {
-        return rubyBlockList.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean contains(Object o) {
-        if (!(o instanceof ContentNodeImpl)) {
-            return false;
-        }
-        return rubyBlockList.contains(((ContentNodeImpl) o).getRubyObject());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean add(T abstractBlock) {
-        return rubyBlockList.add(((ContentNodeImpl) abstractBlock).getRubyObject());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean remove(Object o) {
-        if (o instanceof IRubyObject) {
-            return rubyBlockList.remove(o);
-        }
-        if (!(o instanceof ContentNodeImpl)) {
-            return false;
-        }
-        return rubyBlockList.remove(((ContentNodeImpl) o).getRubyObject());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Collection<Object> getDelegateCollection(Collection<?> c) {
         Collection<Object> delegateList = new ArrayList<Object>(c.size());
-        for (Object o: c) {
+        for (Object o : c) {
             if (o instanceof ContentNodeImpl) {
                 delegateList.add(((ContentNodeImpl) o).getRubyObject());
             } else {
@@ -61,77 +50,46 @@ public class RubyBlockListDecorator<T> extends AbstractList<T> {
 
     @Override
     public void clear() {
-        rubyBlockList.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (o instanceof RubyBlockListDecorator) {
-            return rubyBlockList.equals(((RubyBlockListDecorator) o).rubyBlockList);
-        } else {
-            return false;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return rubyBlockList.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T get(int index) {
-        return (T) NodeConverter.createASTNode(rubyBlockList.get(index));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T set(int index, T element) {
-        Object oldObject;
-        if (element instanceof IRubyObject) {
-            oldObject = rubyBlockList.set(index, element);
-        } else {
-            oldObject = rubyBlockList.set(index, ((ContentNodeImpl) element).getRubyObject());
-        }
-        return (T) NodeConverter.createASTNode(oldObject);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void add(int index, T element) {
-        if (element instanceof IRubyObject) {
-            rubyBlockList.set(index, element);
-        } else {
-            rubyBlockList.add(index, ((ContentNodeImpl) element).getRubyObject());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T remove(int index) {
-        Object oldObject = rubyBlockList.remove(index);
-        if (oldObject == null) {
-            return null;
-        } else {
-            return (T) NodeConverter.createASTNode(oldObject);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int indexOf(Object o) {
-        if (o instanceof IRubyObject) {
-            return rubyBlockList.indexOf(o);
-        } else if (o instanceof ContentNodeImpl) {
-            return rubyBlockList.indexOf(((ContentNodeImpl) o).getRubyObject());
-        } else {
-            return -1;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int lastIndexOf(Object o) {
-        if (o instanceof IRubyObject) {
-            return rubyBlockList.lastIndexOf(o);
-        } else if (o instanceof ContentNodeImpl) {
-            return rubyBlockList.lastIndexOf(((ContentNodeImpl) o).getRubyObject());
-        } else {
-            return -1;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

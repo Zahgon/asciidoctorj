@@ -12,54 +12,51 @@ public class ColumnImpl extends ContentNodeImpl implements Column {
 
     @Override
     public String getStyle() {
-        return getSymbol("style");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setStyle(String style) {
-        setSymbol("style", style);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Table getTable() {
-        return (Table) getParent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getColumnNumber() {
-        Number columnNumber = (Number) getAttribute("colnumber");
-        return columnNumber == null ? -1 : columnNumber.intValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getWidth() {
-        Number width = (Number) getAttribute("width");
-        return width == null ? 0 : width.intValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setWidth(int width) {
-        setAttribute("width", width, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Table.HorizontalAlignment getHorizontalAlignment() {
-        return Table.HorizontalAlignment.valueOf(((String) getAttribute("halign", "left")).toUpperCase());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setHorizontalAlignment(Table.HorizontalAlignment halign) {
-        setAttribute("halign", halign.name().toLowerCase(), true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Table.VerticalAlignment getVerticalAlignment() {
-        return Table.VerticalAlignment.valueOf(((String) getAttribute("valign", "top")).toUpperCase());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setVerticalAlignment(Table.VerticalAlignment valign) {
-        setAttribute("valign", valign.name().toLowerCase(), true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

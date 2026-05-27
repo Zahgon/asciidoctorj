@@ -4,7 +4,6 @@ import org.jruby.RubyHash;
 import org.jruby.RubyString;
 import org.jruby.javasupport.JavaEmbedUtils;
 import org.jruby.runtime.builtin.IRubyObject;
-
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
@@ -20,86 +19,68 @@ public class RubyAttributesMapDecorator implements Map<String, Object> {
 
     @Override
     public int size() {
-        return rubyHash.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isEmpty() {
-        return rubyHash.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean containsKey(Object key) {
-        if (!(key instanceof String)) {
-            return false;
-        }
-        return rubyHash.containsKey(convertJavaToRubyKey((String) key));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean containsValue(Object value) {
-        return rubyHash.containsValue(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object get(Object key) {
-        if (!(key instanceof String)) {
-            return false;
-        }
-        Object value = rubyHash.get(convertJavaToRubyKey((String) key));
-        return convertRubyValue(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object put(String key, Object value) {
-        final Object convertedKey = convertJavaToRubyKey(key);
-        Object oldValue = rubyHash.get(convertedKey);
-        rubyHash.put(convertedKey, convertJavaValue(value));
-        return oldValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object remove(Object key) {
-        if (!(key instanceof String)) {
-            return null;
-        }
-        Object convertedKey = convertJavaToRubyKey((String) key);
-        Object oldValue = rubyHash.get(convertedKey);
-        rubyHash.remove(convertedKey);
-        return convertRubyValue(oldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void putAll(Map<? extends String, ?> m) {
-        for (Entry<? extends String, ?> entry: m.entrySet()) {
-            put(entry.getKey(), entry.getValue());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void clear() {
-        rubyHash.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<String> keySet() {
-        return createJavaMap().keySet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Collection<Object> values() {
-        return createJavaMap().values();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<Entry<String, Object>> entrySet() {
-        return createJavaMap().entrySet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Map<String, Object> createJavaMap() {
         Map<String, Object> copy = new HashMap<String, Object>();
         Set<Entry<Object, Object>> rubyEntrySet = rubyHash.entrySet();
-        for (Entry<Object, Object> o: rubyEntrySet) {
+        for (Entry<Object, Object> o : rubyEntrySet) {
             String key;
             Object rubyKey = o.getKey();
             Object rubyValue = o.getValue();
@@ -163,7 +144,7 @@ public class RubyAttributesMapDecorator implements Map<String, Object> {
 
     @Override
     public String toString() {
-        return createJavaMap().toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -171,6 +152,6 @@ public class RubyAttributesMapDecorator implements Map<String, Object> {
      * @return
      */
     public Object dup() {
-        return new RubyHashMapDecorator((RubyHash) rubyHash.dup());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

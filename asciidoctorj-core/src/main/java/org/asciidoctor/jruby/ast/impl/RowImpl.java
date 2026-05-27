@@ -6,7 +6,6 @@ import org.asciidoctor.jruby.internal.RubyBlockListDecorator;
 import org.asciidoctor.jruby.internal.RubyObjectWrapper;
 import org.jruby.RubyArray;
 import org.jruby.runtime.builtin.IRubyObject;
-
 import java.util.List;
 
 public class RowImpl extends RubyObjectWrapper implements Row {
@@ -17,11 +16,10 @@ public class RowImpl extends RubyObjectWrapper implements Row {
 
     @Override
     public List<Cell> getCells() {
-        return new RubyBlockListDecorator<>((RubyArray) getRubyObject());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public RubyArray getRubyCells() {
-        return (RubyArray) getRubyObject();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

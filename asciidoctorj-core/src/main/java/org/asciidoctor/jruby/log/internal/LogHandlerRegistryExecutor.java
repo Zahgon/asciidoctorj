@@ -2,7 +2,6 @@ package org.asciidoctor.jruby.log.internal;
 
 import org.asciidoctor.jruby.AsciidoctorJRuby;
 import org.asciidoctor.log.LogHandler;
-
 import java.util.ServiceLoader;
 
 public class LogHandlerRegistryExecutor {
@@ -14,12 +13,6 @@ public class LogHandlerRegistryExecutor {
     }
 
     public void registerAllLogHandlers() {
-        ServiceLoader<LogHandler> logHandlerServiceLoader = ServiceLoader
-                .load(LogHandler.class);
-
-        for (LogHandler logHandler: logHandlerServiceLoader) {
-            asciidoctor.registerLogHandler(logHandler);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

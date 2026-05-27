@@ -7,7 +7,6 @@ import org.jruby.Ruby;
 import org.jruby.RubyClass;
 import org.jruby.RubyHash;
 import org.jruby.runtime.builtin.IRubyObject;
-
 import java.io.File;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -31,14 +30,6 @@ public class AsciidoctorRubyInvoker {
     }
 
     public void invoke(List<File> inputFiles, AsciidoctorCliOptions cliOptions) {
-        RubyHash opts = cliOptions.parse(ruby);
-
-        new RubyGemsPreloader(asciidoctor.getRubyRuntime()).preloadRequiredLibraries(opts);
-
-        opts.put(ruby.newSymbol("input_files"), inputFiles.stream().map(f -> ruby.newString(f.getPath())).collect(Collectors.toList()));
-
-        IRubyObject invoker = invokerClass.newInstance(ruby.getCurrentContext(), opts);
-        invoker.callMethod(ruby.getCurrentContext(), "invoke!");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -8,27 +8,21 @@ import org.jboss.arquillian.core.api.annotation.Inject;
 import org.jboss.arquillian.test.api.ArquillianResource;
 import org.jboss.arquillian.test.spi.enricher.resource.ResourceProvider;
 import org.junit.rules.TemporaryFolder;
-
 import java.lang.annotation.Annotation;
 
 public class TemporaryFolderResourceProvider implements ResourceProvider {
 
-    @Inject @ApplicationScoped
+    @Inject
+    @ApplicationScoped
     private Instance<ScopedTemporaryFolder> scopedTemporaryFolderInstance;
 
     @Override
     public boolean canProvide(Class<?> type) {
-        return TemporaryFolder.class == type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object lookup(ArquillianResource resource, Annotation... qualifiers) {
-        if (resource.value() == ArquillianResource.class // Default is ArquillianResource and should be unshared
-                || resource.value() == Unshared.class) {
-            return scopedTemporaryFolderInstance.get().getUnsharedTemporaryFolder();
-        } else if (resource.value() == Shared.class) {
-            return scopedTemporaryFolderInstance.get().getSharedTemporaryFolder();
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

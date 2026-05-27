@@ -5,8 +5,7 @@ package org.asciidoctor.extension;
  */
 public enum LocationType {
 
-    HEADER(":head"),
-    FOOTER(":footer");
+    HEADER(":head"), FOOTER(":footer");
 
     private final String optionValue;
 
@@ -15,6 +14,6 @@ public enum LocationType {
     }
 
     public String optionValue() {
-        return optionValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

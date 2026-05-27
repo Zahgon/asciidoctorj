@@ -4,12 +4,12 @@ import org.jruby.Ruby;
 import org.jruby.RubyClass;
 import org.jruby.RubyModule;
 import org.jruby.RubyObject;
-
 import java.util.concurrent.atomic.AtomicInteger;
 
 public final class ProcessorProxyUtil {
 
-    private ProcessorProxyUtil() {}
+    private ProcessorProxyUtil() {
+    }
 
     private static AtomicInteger extensionCounter = new AtomicInteger();
 
@@ -21,8 +21,7 @@ public final class ProcessorProxyUtil {
      * @return The Ruby class object for the given extension class name, e.g. Asciidoctor::Extensions::TreeProcessor
      */
     public static RubyClass getExtensionBaseClass(Ruby rubyRuntime, String processorClassName) {
-        RubyModule extensionsModule = getExtensionsModule(rubyRuntime);
-        return extensionsModule.getClass(processorClassName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -36,9 +35,7 @@ public final class ProcessorProxyUtil {
     }
 
     public static RubyClass defineProcessorClass(Ruby rubyRuntime, String baseClassName, JRubyAsciidoctorObjectAllocator objectAllocator) {
-        RubyClass baseClass = getExtensionBaseClass(rubyRuntime, baseClassName);
-        final String rubyClassName = "JavaExtensionProxy_" + extensionCounter.getAndIncrement();
-        return getExtensionsModule(baseClass.getRuntime()).defineClassUnder(rubyClassName, baseClass, objectAllocator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -48,10 +45,6 @@ public final class ProcessorProxyUtil {
      * @param proxyClass
      */
     public static void defineAnnotatedMethods(RubyClass rubyClass, Class<?> proxyClass) {
-        Class<?> currentClass = proxyClass;
-        while (currentClass != RubyObject.class) {
-            rubyClass.defineAnnotatedMethods(currentClass);
-            currentClass = currentClass.getSuperclass();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

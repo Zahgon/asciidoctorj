@@ -7,7 +7,6 @@ public class SafeModeConverter implements IStringConverter<SafeMode> {
 
     @Override
     public SafeMode convert(String argument) {
-        return SafeMode.valueOf(argument.toUpperCase());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

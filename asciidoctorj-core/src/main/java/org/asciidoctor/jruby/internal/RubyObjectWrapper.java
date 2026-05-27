@@ -9,13 +9,13 @@ import org.jruby.RubySymbol;
 import org.jruby.javasupport.JavaEmbedUtils;
 import org.jruby.runtime.ThreadContext;
 import org.jruby.runtime.builtin.IRubyObject;
-
 import java.util.ArrayList;
 import java.util.List;
 
 public class RubyObjectWrapper {
 
     protected Ruby runtime;
+
     protected IRubyObject rubyNode;
 
     public RubyObjectWrapper(IRubyObject rubyNode) {
@@ -24,140 +24,66 @@ public class RubyObjectWrapper {
     }
 
     public IRubyObject getRubyObject() {
-        return rubyNode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected Ruby getRuntime() {
-        return runtime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getString(String propertyName, Object... args) {
-        IRubyObject result = getRubyProperty(propertyName, args);
-
-        if (result instanceof RubyNil) {
-            return null;
-        }
-        return result.asJavaString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setString(String propertyName, String value) {
-        if (value == null) {
-            setRubyProperty(propertyName, runtime.getNil());
-        } else {
-            setRubyProperty(propertyName, runtime.newString(value));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getSymbol(String propertyName, Object... args) {
-        IRubyObject result = getRubyProperty(propertyName, args);
-
-        if (result instanceof RubyNil) {
-            return null;
-        }
-        return result.asJavaString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSymbol(String propertyName, String value) {
-        if (value == null) {
-            setRubyProperty(propertyName, runtime.getNil());
-        } else {
-            setRubyProperty(propertyName, runtime.newSymbol(value));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean getBoolean(String propertyName, Object... args) {
-        IRubyObject result = getRubyProperty(propertyName, args);
-        if (result instanceof RubyNil) {
-            return false;
-        } else {
-            return result.isTrue();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setBoolean(String propertyName, boolean value) {
-        setRubyProperty(propertyName, runtime.newBoolean(value));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getInt(String propertyName, Object... args) {
-        IRubyObject result = getRubyProperty(propertyName, args);
-        if (result instanceof RubyNil) {
-            return 0;
-        } else {
-            return ((RubyNumeric) result).getIntValue();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setInt(String propertyName, int value) {
-        setRubyProperty(propertyName, runtime.newFixnum(value));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     public <T> List<T> getList(String propertyName, Class<T> elementClass, Object... args) {
-        IRubyObject result = getRubyProperty(propertyName, args);
-        if (result instanceof RubyNil) {
-            return null;
-        } else {
-            List<T> ret = new ArrayList<>();
-            RubyArray array = (RubyArray) result;
-            for (int i = 0; i < array.size(); i++) {
-                ret.add(RubyUtils.rubyToJava(runtime, array.at(RubyFixnum.newFixnum(runtime, i)), elementClass));
-            }
-            return ret;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
     public IRubyObject getRubyProperty(String propertyName, Object... args) {
-        ThreadContext threadContext = runtime.getThreadService().getCurrentContext();
-
-        IRubyObject result;
-        if (propertyName.startsWith("@")) {
-            if (args != null && args.length > 0) {
-                throw new IllegalArgumentException("No args allowed for direct field access");
-            }
-            result = rubyNode.getInstanceVariables().getInstanceVariable(propertyName);
-        } else {
-            if (args == null || args.length == 0) {
-                result = rubyNode.callMethod(threadContext, propertyName);
-            } else {
-                IRubyObject[] rubyArgs = new IRubyObject[args.length];
-                for (int i = 0; i < args.length; i++) {
-                    if (args[i] instanceof RubyObjectWrapper) {
-                        rubyArgs[i] = ((RubyObjectWrapper) args[i]).getRubyObject();
-                    } else {
-                        rubyArgs[i] = JavaEmbedUtils.javaToRuby(runtime, args[i]);
-                    }
-                }
-                result = rubyNode.callMethod(threadContext, propertyName, rubyArgs);
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRubyProperty(String propertyName, IRubyObject arg) {
-        ThreadContext threadContext = runtime.getThreadService().getCurrentContext();
-
-        if (propertyName.startsWith("@")) {
-            rubyNode.getInstanceVariables().setInstanceVariable(propertyName, arg);
-        } else {
-            if (arg == null) {
-                rubyNode.callMethod(threadContext, propertyName + "=", runtime.getNil());
-            } else {
-                rubyNode.callMethod(threadContext, propertyName + "=", arg);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object getProperty(String propertyName, Object... args) {
-        return toJava(getRubyProperty(propertyName, args));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object toJava(IRubyObject rubyObject) {
-        return JavaEmbedUtils.rubyToJava(rubyObject);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public <T> T toJava(IRubyObject rubyObject, Class<T> targetClass) {
-        return JavaEmbedUtils.rubyToJava(runtime, rubyObject, targetClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

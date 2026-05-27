@@ -21,12 +21,11 @@ public abstract class AbstractMacroProcessorProxy<T extends MacroProcessor> exte
 
     @JRubyMethod(name = "name", required = 0)
     public IRubyObject getName(ThreadContext context) {
-        return JavaEmbedUtils.javaToRuby(getRuntime(), getProcessor().getName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @JRubyMethod(name = "name=", required = 1)
     public IRubyObject setName(ThreadContext context, IRubyObject name) {
-        getProcessor().setName(RubyUtils.rubyToJava(getRuntime(), name, String.class));
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -11,21 +11,21 @@ public class PhraseNodeImpl extends ContentNodeImpl implements PhraseNode {
 
     @Override
     public String convert() {
-        return getString("convert");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getType() {
-        return getString("type");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getText() {
-        return getString("text");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getTarget() {
-        return getString("target");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -6,7 +6,6 @@ import org.asciidoctor.jruby.internal.RubyBlockListDecorator;
 import org.asciidoctor.jruby.internal.RubyObjectWrapper;
 import org.jruby.RubyArray;
 import org.jruby.runtime.builtin.IRubyObject;
-
 import java.util.List;
 
 public class DescriptionListEntryImpl extends StructuralNodeImpl implements DescriptionListEntry {
@@ -17,17 +16,16 @@ public class DescriptionListEntryImpl extends StructuralNodeImpl implements Desc
 
     @Override
     public List<ListItem> getTerms() {
-        return new RubyBlockListDecorator<ListItem>((RubyArray) getAt(0));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ListItem getDescription() {
-        Object firstItem = getAt(1);
-        return firstItem == null ? null : (ListItem) NodeConverter.createASTNode(firstItem);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDescription(final ListItem description) {
-        setAt(1, description);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Object getAt(int i) {
@@ -37,6 +35,4 @@ public class DescriptionListEntryImpl extends StructuralNodeImpl implements Desc
     private void setAt(int i, Object object) {
         ((RubyArray) getRubyObject()).set(i, RubyObjectWrapper.class.cast(object).getRubyObject());
     }
-
-
 }

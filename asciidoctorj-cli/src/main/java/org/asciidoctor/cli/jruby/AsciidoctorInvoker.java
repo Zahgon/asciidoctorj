@@ -9,7 +9,6 @@ import org.asciidoctor.jruby.internal.JRubyAsciidoctor;
 import org.asciidoctor.jruby.internal.JRubyRuntimeContext;
 import org.asciidoctor.jruby.internal.RubyUtils;
 import org.jruby.Main;
-
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
@@ -23,56 +22,7 @@ import java.util.stream.Collectors;
 public class AsciidoctorInvoker {
 
     public int invoke(String... parameters) throws IOException {
-
-        AsciidoctorCliOptions asciidoctorCliOptions = new AsciidoctorCliOptions();
-        JCommander jCommander = new JCommander(asciidoctorCliOptions);
-        jCommander.parse(parameters);
-
-        if (asciidoctorCliOptions.isHelp() || parameters.length == 0) {
-            jCommander.setProgramName("asciidoctor");
-            jCommander.usage();
-        } else {
-
-            JRubyAsciidoctor asciidoctor = buildAsciidoctorJInstance(asciidoctorCliOptions);
-
-            if (asciidoctorCliOptions.isVersion()) {
-                System.out.println("AsciidoctorJ " + getAsciidoctorJVersion() + " (Asciidoctor " + asciidoctor.asciidoctorVersion() + ") [https://asciidoctor.org]");
-                Object rubyVersionString = JRubyRuntimeContext.get(asciidoctor).evalScriptlet("\"#{JRUBY_VERSION} (#{RUBY_VERSION})\"");
-                System.out.println("Runtime Environment: jruby " + rubyVersionString);
-                return 0;
-            }
-
-            List<File> inputFiles = getInputFiles(asciidoctorCliOptions);
-
-            if (inputFiles.isEmpty()) {
-                System.err.println("asciidoctor: FAILED: input file(s) '"
-                        + asciidoctorCliOptions.getParameters()
-                        + "' missing or cannot be read");
-                throw new IllegalArgumentException(
-                        "asciidoctor: FAILED: input file(s) '"
-                                + asciidoctorCliOptions.getParameters()
-                                + "' missing or cannot be read");
-            }
-
-            MaxSeverityLogHandler maxSeverityLogHandler = new MaxSeverityLogHandler();
-            asciidoctor.registerLogHandler(maxSeverityLogHandler);
-
-            if (asciidoctorCliOptions.isRequire()) {
-                for (String require : asciidoctorCliOptions.getRequire()) {
-                    RubyUtils.requireLibrary(asciidoctor.getRubyRuntime(), require);
-                }
-            }
-
-            setVerboseLevel(asciidoctor, asciidoctorCliOptions);
-
-            convertInput(asciidoctor, asciidoctorCliOptions, inputFiles);
-
-            if (asciidoctorCliOptions.getFailureLevel().compareTo(maxSeverityLogHandler.getMaxSeverity()) <= 0) {
-                return 1;
-            }
-
-        }
-        return 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String getAsciidoctorJVersion() {
@@ -136,29 +86,15 @@ public class AsciidoctorInvoker {
     }
 
     private List<File> getInputFiles(AsciidoctorCliOptions asciidoctorCliOptions) {
-
         List<String> parameters = asciidoctorCliOptions.getParameters();
-
         if (parameters.stream().anyMatch(String::isEmpty)) {
             System.err.println("asciidoctor: FAILED: empty input file name");
             throw new IllegalArgumentException("asciidoctor: FAILED: empty input file name");
         }
-
-        return parameters.stream()
-                .map(GlobDirectoryWalker::new)
-                .flatMap(walker -> walker.scan().stream())
-                .collect(Collectors.toList());
+        return parameters.stream().map(GlobDirectoryWalker::new).flatMap(walker -> walker.scan().stream()).collect(Collectors.toList());
     }
 
     public static void main(String[] args) throws IOException {
-
-        // Process .jrubyrc file
-        Main.processDotfile();
-
-        int status = new AsciidoctorInvoker().invoke(args);
-        if (status != 0) {
-            System.exit(status);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -20,16 +20,10 @@ public class SyntaxHighlighterRegistryImpl implements SyntaxHighlighterRegistry 
 
     @Override
     public void register(final Class<? extends SyntaxHighlighterAdapter> highlighterClass, String... names) {
-
-        RubyClass clazz = SyntaxHighlighterProxy.register(asciidoctor, highlighterClass);
-
-        getSyntaxHighlighterFactory()
-            .callMethod("register", clazz, rubyRuntime.newString(names[0]));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private RubyModule getSyntaxHighlighterFactory() {
-        return rubyRuntime.getModule("Asciidoctor")
-            .getModule("SyntaxHighlighter");
+        return rubyRuntime.getModule("Asciidoctor").getModule("SyntaxHighlighter");
     }
-
 }

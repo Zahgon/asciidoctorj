@@ -1,60 +1,47 @@
 package org.asciidoctor.jruby.ast.impl;
 
 import java.util.Map;
-
 import org.asciidoctor.ast.RevisionInfo;
 
 public class RevisionInfoImpl implements RevisionInfo {
 
     private static String REV_DATE_ATTRIBUTE_NAME = "revdate";
+
     private static String REV_NUMBER_ATTRIBUTE_NAME = "revnumber";
+
     private static String REV_REMARK_ATTRIBUTE_NAME = "revremark";
 
     private String date;
+
     private String number;
+
     private String remark;
 
     public static RevisionInfo getInstance(Map<String, Object> attributes) {
-
-        RevisionInfoImpl revisionInfo = new RevisionInfoImpl();
-
-        if (attributes.containsKey(REV_DATE_ATTRIBUTE_NAME)) {
-            revisionInfo.setDate((String) attributes.get(REV_DATE_ATTRIBUTE_NAME));
-        }
-
-        if (attributes.containsKey(REV_NUMBER_ATTRIBUTE_NAME)) {
-            revisionInfo.setNumber((String) attributes.get(REV_NUMBER_ATTRIBUTE_NAME));
-        }
-
-        if (attributes.containsKey(REV_REMARK_ATTRIBUTE_NAME)) {
-            revisionInfo.setRemark((String) attributes.get(REV_REMARK_ATTRIBUTE_NAME));
-        }
-
-        return revisionInfo;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDate() {
-        return date;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDate(String date) {
-        this.date = date;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getNumber() {
-        return number;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setNumber(String number) {
-        this.number = number;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getRemark() {
-        return remark;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRemark(String remark) {
-        this.remark = remark;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

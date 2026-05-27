@@ -12,29 +12,26 @@ public class CursorImpl extends RubyObjectWrapper implements Cursor {
 
     @Override
     public int getLineNumber() {
-        return getInt("lineno");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getPath() {
-        final Object result = getProperty("path");
-        return result == null ? null : result.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getDir() {
-        final Object result = getProperty("dir");
-        return result == null ? null : result.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getFile() {
-        final Object result = getProperty("file");
-        return result == null ? null : result.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return getString("to_s");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

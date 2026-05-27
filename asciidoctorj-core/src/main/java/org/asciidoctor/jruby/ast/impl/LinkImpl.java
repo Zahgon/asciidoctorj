@@ -11,11 +11,11 @@ public class LinkImpl implements Link {
     }
 
     static Link getInstance(String value) {
-        return new LinkImpl(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getText() {
-        return text;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

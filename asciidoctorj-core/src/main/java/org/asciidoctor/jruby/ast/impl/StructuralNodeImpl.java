@@ -7,7 +7,6 @@ import org.asciidoctor.jruby.internal.RubyHashUtil;
 import org.asciidoctor.jruby.internal.RubyUtils;
 import org.jruby.RubyArray;
 import org.jruby.runtime.builtin.IRubyObject;
-
 import java.util.List;
 import java.util.Map;
 
@@ -19,121 +18,106 @@ public class StructuralNodeImpl extends ContentNodeImpl implements StructuralNod
 
     @Override
     public String getTitle() {
-        return getString("title");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setTitle(String title) {
-        setString("title", title);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getCaption() {
-        return getString("caption");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setCaption(String caption) {
-        setString("caption", caption);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getStyle() {
-        return getString("style");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setStyle(String style) {
-        setString("style", style);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<StructuralNode> getBlocks() {
-        RubyArray rubyBlocks = (RubyArray) getRubyProperty("blocks");
-        return new RubyBlockListDecorator<>(rubyBlocks);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void append(StructuralNode block) {
-        getRubyObject().callMethod(runtime.getCurrentContext(), "<<", ((StructuralNodeImpl) block).getRubyObject());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object getContent() {
-        return getProperty("content");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String convert() {
-        return getString("convert");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getLevel() {
-        return getInt("level");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setLevel(int level) {
-        setInt("level", level);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Cursor getSourceLocation() {
-        IRubyObject object = getRubyProperty("source_location");
-        if (object == null || object.isNil()) {
-            return null;
-        }
-        return new CursorImpl(object);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getContentModel() {
-        return getString("content_model");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<String> getSubstitutions() {
-        return getList("subs", String.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isSubstitutionEnabled(String substitution) {
-        return getBoolean("sub?", RubyUtils.toSymbol(getRuntime(), substitution));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void removeSubstitution(String substitution) {
-        getRubyProperty("remove_sub", RubyUtils.toSymbol(getRuntime(), substitution));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addSubstitution(String substitution) {
-        RubyArray subs = (RubyArray) getRubyProperty("@subs");
-        subs.add(RubyUtils.toSymbol(getRuntime(), substitution));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void prependSubstitution(String substitution) {
-        RubyArray subs = (RubyArray) getRubyProperty("@subs");
-        subs.insert(getRuntime().newFixnum(0), RubyUtils.toSymbol(getRuntime(), substitution));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setSubstitutions(String... substitutions) {
-        RubyArray subs = (RubyArray) getRubyProperty("@subs");
-        subs.clear();
-        if (substitutions != null) {
-            for (String substitution : substitutions) {
-                subs.add(RubyUtils.toSymbol(getRuntime(), substitution));
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<StructuralNode> findBy(Map<Object, Object> selector) {
-        RubyArray rubyBlocks = (RubyArray) getRubyProperty("find_by", RubyHashUtil.convertMapToRubyHashWithSymbolsIfNecessary(runtime, selector));
-        return new RubyBlockListDecorator<>(rubyBlocks);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -8,7 +8,6 @@ public class ProcessorFactoryImpl implements ProcessorFactory {
 
     @Override
     public Processor createProcessorDelegate() {
-        return new JRubyProcessor();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -5,7 +5,6 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.Map;
-
 import org.asciidoctor.Attributes;
 import org.asciidoctor.Options;
 import org.jruby.Ruby;
@@ -15,9 +14,11 @@ import org.jruby.RubyString;
 public class DefaultCssResolver {
 
     private static final String ASCIIDCOTOR_CSS_NAME = "asciidoctor.css";
+
     private static final String STYLESHEETS_ASCIIDOCTOR_CSS = "stylesheets/" + ASCIIDCOTOR_CSS_NAME;
 
     private Ruby runtime;
+
     private RubyRuntimeAdapter evaler;
 
     private String defaultCssContent = null;
@@ -28,42 +29,19 @@ public class DefaultCssResolver {
     }
 
     public void treatCopyCssAttribute(File currentDirectory, Map<String, Object> options) {
-
-        String content = loadContent();
-        try {
-            File destinationDirectory = getDestinationDirectory(currentDirectory, options);
-            writeContent(destinationDirectory, content);
-        } catch (IOException e) {
-            throw new IllegalArgumentException(e);
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isCopyCssActionRequired(Map<String, Object> options) {
-
-        Map<String, Object> attributes = (Map<String, Object>) options.get(Options.ATTRIBUTES);
-
-        if (attributes != null && isCopyCssPresent(attributes)) {
-            // if linkcss is not present by default is considered as true.
-            if (isLinkCssWithValidValue(attributes)) {
-                if (isStylesheetWithValidValue(attributes)) {
-                    return true;
-                }
-            }
-        }
-
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean isStylesheetWithValidValue(Map<String, Object> attributes) {
-        return isAttributeNotConfirmed(attributes, Attributes.STYLESHEET_NAME)
-                || "".equals(attributes.get(Attributes.STYLESHEET_NAME))
-                || "DEFAULT".equals(attributes.get(Attributes.STYLESHEET_NAME));
+        return isAttributeNotConfirmed(attributes, Attributes.STYLESHEET_NAME) || "".equals(attributes.get(Attributes.STYLESHEET_NAME)) || "DEFAULT".equals(attributes.get(Attributes.STYLESHEET_NAME));
     }
 
     private boolean isLinkCssWithValidValue(Map<String, Object> attributes) {
-        return isAttributeNotConfirmed(attributes, Attributes.LINK_CSS)
-                || "".equals(attributes.get(Attributes.LINK_CSS));
+        return isAttributeNotConfirmed(attributes, Attributes.LINK_CSS) || "".equals(attributes.get(Attributes.LINK_CSS));
     }
 
     private boolean isCopyCssPresent(Map<String, Object> attributes) {
@@ -75,15 +53,11 @@ public class DefaultCssResolver {
     }
 
     private File getDestinationDirectory(File currentDirectory, Map<String, Object> options) {
-
         if ("".equals(options.get(Options.IN_PLACE))) {
             return currentDirectory;
         } else {
-
             if (options.containsKey(Options.TO_FILE)) {
-
                 File toFile = new File((String) options.get(Options.TO_FILE));
-
                 if (toFile.isAbsolute()) {
                     return toFile.getParentFile();
                 } else {
@@ -94,9 +68,7 @@ public class DefaultCssResolver {
                         return new File(currentDirectory, toFile.getParent());
                     }
                 }
-
             } else {
-
                 if (options.containsKey(Options.TO_DIR)) {
                     return new File((String) options.get(Options.TO_DIR));
                 } else {
@@ -116,7 +88,6 @@ public class DefaultCssResolver {
             InputStream defaultCssInputStream = DefaultCssResolver.class.getResourceAsStream(cssClasspathLocation());
             defaultCssContent = IOUtils.readFull(defaultCssInputStream);
         }
-
         return this.defaultCssContent;
     }
 
@@ -125,10 +96,8 @@ public class DefaultCssResolver {
     }
 
     private String gemClasspath() {
-        RubyString gemLocationRubyObject = (RubyString) evaler.eval(runtime,
-                "Gem.loaded_specs['asciidoctor'].full_gem_path");
+        RubyString gemLocationRubyObject = (RubyString) evaler.eval(runtime, "Gem.loaded_specs['asciidoctor'].full_gem_path");
         String gemLocation = gemLocationRubyObject.asJavaString();
-
         return gemLocation.substring(gemLocation.indexOf("gems"), gemLocation.length());
     }
 }

@@ -6,7 +6,6 @@ import org.jruby.Ruby;
 import org.jruby.RubyArray;
 import org.jruby.RubyClass;
 import org.jruby.runtime.builtin.IRubyObject;
-
 import java.util.List;
 
 public class ReaderImpl extends RubyObjectWrapper implements Reader {
@@ -16,98 +15,89 @@ public class ReaderImpl extends RubyObjectWrapper implements Reader {
     }
 
     static ReaderImpl createReader(Ruby runtime, List<String> lines) {
-        RubyArray rubyLines = runtime.newArray(lines.size());
-        for (String line : lines) {
-            rubyLines.add(runtime.newString(line));
-        }
-
-        RubyClass readerClass = runtime.getModule("Asciidoctor").getClass("Reader");
-        return new ReaderImpl(readerClass.callMethod("new", rubyLines));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getLineNumber() {
-        return getInt("lineno");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getFile() {
-        IRubyObject rObj = getRubyProperty("file");
-        return rObj.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDir() {
-        IRubyObject rObj = getRubyProperty("dir");
-        return rObj.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasMoreLines() {
-        return getBoolean("has_more_lines?");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isNextLineEmpty() {
-        return getBoolean("next_line_empty?");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String read() {
-        return getString("read");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<String> readLines() {
-        return getList("read_lines", String.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String readLine() {
-        return getString("read_line");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<String> getLines() {
-        return getList("lines", String.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getSource() {
-        return getString("source");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<String> getSourceLines() {
-        return getList("source_lines", String.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void restoreLine(String line) {
-        getRubyProperty("unshift_line", line);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void restoreLines(List<String> lines) {
-        getRubyProperty("unshift_lines", lines);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String peekLine() {
-        return getString("peek_line");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<String> peekLines(int lineCount) {
-        return getList("peek_lines", String.class, lineCount);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean advance() {
-        return getBoolean("advance");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void terminate() {
-        getRubyProperty("terminate");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

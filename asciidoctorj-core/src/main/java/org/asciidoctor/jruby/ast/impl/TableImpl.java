@@ -9,7 +9,6 @@ import org.jruby.RubyArray;
 import org.jruby.RubyNil;
 import org.jruby.runtime.ThreadContext;
 import org.jruby.runtime.builtin.IRubyObject;
-
 import java.util.AbstractList;
 import java.util.Collection;
 import java.util.List;
@@ -29,68 +28,52 @@ public class TableImpl extends StructuralNodeImpl implements Table {
 
     @Override
     public boolean hasHeaderOption() {
-        return getBoolean("has_header_option");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getFrame() {
-        return (String) getAttribute(FRAME_ATTR, "all");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setFrame(String frame) {
-        setAttribute(FRAME_ATTR, frame, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getGrid() {
-        return (String) getAttribute(GRID_ATTR, "all");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setGrid(String grid) {
-        setAttribute(GRID_ATTR, grid, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Column> getColumns() {
-        RubyArray rubyBlocks = (RubyArray) getRubyProperty("columns");
-        return new RubyBlockListDecorator<>(rubyBlocks);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Row> getFooter() {
-        return rows.getFooter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Row> getBody() {
-        return rows.getBody();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Row> getHeader() {
-        return rows.getHeader();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void assignColumnWidths() {
-        int widthBase = 0;
-        RubyArray autowidthCols = getRuntime().newArray();
-        for (Column column : getColumns()) {
-            int width = column.getWidth();
-            if (width < 0) {
-                autowidthCols.add(((ColumnImpl)column).getRubyObject());
-            } else {
-                widthBase += width;
-            }
-        }
-        ThreadContext threadContext = getRuntime().getThreadService().getCurrentContext();
-
-        getRubyObject().callMethod(threadContext, "assign_column_widths", new IRubyObject[] {
-                getRuntime().newFixnum(widthBase),
-                autowidthCols.isEmpty() ? getRuntime().getNil() : autowidthCols
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private class Rows extends RubyObjectWrapper {
@@ -118,9 +101,7 @@ public class TableImpl extends StructuralNodeImpl implements Table {
             RubyArray newFooterRows = getRuntime().newArray((IRubyObject) ((RowImpl) row).getRubyCells());
             getRubyObject().getInstanceVariables().setInstanceVariable("@foot", newFooterRows);
         }
-
     }
-
 
     class RowList extends AbstractList<Row> {
 
@@ -132,93 +113,67 @@ public class TableImpl extends StructuralNodeImpl implements Table {
 
         @Override
         public int size() {
-            return rubyArray.size();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isEmpty() {
-            return rubyArray.isEmpty();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean contains(Object o) {
-            if (!RowImpl.class.isInstance(o)) {
-                return false;
-            }
-            return rubyArray.contains(((RowImpl) o).getRubyObject());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean add(Row row) {
-            boolean changed = rubyArray.add(((RowImpl) row).getRubyObject());
-            TableImpl.this.setAttribute("rowcount", size(), true);
-            return changed;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean remove(Object o) {
-            if (!RowImpl.class.isInstance(o)) {
-                return false;
-            }
-            boolean changed = rubyArray.remove(((RowImpl) o).getRubyObject());
-            TableImpl.this.setAttribute("rowcount", size(), true);
-            return changed;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean retainAll(Collection<?> c) {
-            throw new UnsupportedOperationException();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void clear() {
-            rubyArray.clear();
-            TableImpl.this.setAttribute("rowcount", size(), true);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Row get(int index) {
-            IRubyObject o = rubyArray.at(rubyArray.getRuntime().newFixnum(index));
-            if (o == null || o instanceof RubyNil) {
-                return null;
-            }
-            return new RowImpl(o);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Row set(int index, Row element) {
-            Row oldRow = get(index);
-            rubyArray.set(index, ((RowImpl) element).getRubyObject());
-            return oldRow;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void add(int index, Row element) {
-            rubyArray.add(index, ((RowImpl) element).getRubyObject());
-            TableImpl.this.setAttribute("rowcount", size(), true);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Row remove(int index) {
-            IRubyObject rubyObject = (IRubyObject) rubyArray.remove(index);
-            TableImpl.this.setAttribute("rowcount", size(), true);
-            return new RowImpl(rubyObject);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int indexOf(Object o) {
-            if (!RowImpl.class.isInstance(o)) {
-                return -1;
-            }
-            return rubyArray.indexOf(((RowImpl) o).getRubyObject());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int lastIndexOf(Object o) {
-            if (!RowImpl.class.isInstance(o)) {
-                return -1;
-            }
-            return rubyArray.lastIndexOf(((RowImpl) o).getRubyObject());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

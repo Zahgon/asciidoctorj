@@ -8,10 +8,8 @@ import org.asciidoctor.jruby.internal.RubyObjectWrapper;
 import org.jruby.RubyHash;
 import org.jruby.javasupport.JavaEmbedUtils;
 import org.jruby.runtime.builtin.IRubyObject;
-
 import java.util.List;
 import java.util.Map;
-
 
 public abstract class ContentNodeImpl extends RubyObjectWrapper implements ContentNode {
 
@@ -21,168 +19,166 @@ public abstract class ContentNodeImpl extends RubyObjectWrapper implements Conte
 
     @Override
     public String getId() {
-        return getString("id");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setId(String id) {
-        setString("id", id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getContext() {
-        return getString("context");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setContext(String context) {
-        setString("context", context);
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ContentNode getParent() {
-        return NodeConverter.createASTNode(getRubyProperty("parent"));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Document getDocument() {
-        return (Document) NodeConverter.createASTNode(getRubyProperty("document"));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getNodeName() {
-        return getString("node_name");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isInline() {
-        return getBoolean("inline?");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isBlock() {
-        return getBoolean("block?");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, Object> getAttributes() {
-        return new RubyAttributesMapDecorator((RubyHash) getRubyProperty("@attributes"));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object getAttribute(Object name, Object defaultValue, boolean inherit) {
-        return JavaEmbedUtils.rubyToJava(getRubyProperty("attr", name, defaultValue, inherit));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object getAttribute(Object name, Object defaultValue) {
-        return JavaEmbedUtils.rubyToJava(getRubyProperty("attr", name, defaultValue));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object getAttribute(Object name) {
-        return JavaEmbedUtils.rubyToJava(getRubyProperty("attr", name));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isAttribute(Object name, Object expected, boolean inherit) {
-        return getBoolean("attr?", name, expected, inherit);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isAttribute(Object name, Object expected) {
-        return getBoolean("attr?", name, expected);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasAttribute(Object name) {
-        return getBoolean("attr?", name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasAttribute(Object name, boolean inherited) {
-        return getBoolean("attr?", name, null, inherited);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean setAttribute(Object name, Object value, boolean overwrite) {
-        return getBoolean("set_attr", name, value, overwrite);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isOption(Object name) {
-        return getBoolean("option?", name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isRole() {
-        return getBoolean("role?");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getRole() {
-        return getString("role");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<String> getRoles() {
-        return getList("roles", String.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasRole(String role) {
-        return getBoolean("has_role?", role);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addRole(String role) {
-        getRubyProperty("add_role", role);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void removeRole(String role) {
-        getRubyProperty("remove_role", role);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isReftext() {
-        return getBoolean("reftext?");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getReftext() {
-        return getString("reftext");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String iconUri(String name) {
-        return getString("icon_uri", name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String mediaUri(String target) {
-        return getString("media_uri", target);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String imageUri(String targetImage) {
-        return getString("image_uri", targetImage);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String imageUri(String targetImage, String assetDirKey) {
-        return getString("image_uri", targetImage, assetDirKey);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String readAsset(String path, Map<Object, Object> opts) {
-        return getString("read_asset", path, RubyHashUtil.convertMapToRubyHashWithSymbolsIfNecessary(runtime, opts));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String normalizeWebPath(String path, String start, boolean preserveUriTarget) {
-        return getString("normalize_web_path", path, start, preserveUriTarget);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

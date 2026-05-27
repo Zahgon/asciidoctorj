@@ -15,110 +15,62 @@ import org.jboss.arquillian.test.spi.event.suite.AfterClass;
 import org.jboss.arquillian.test.spi.event.suite.Before;
 import org.jboss.arquillian.test.spi.event.suite.BeforeClass;
 import org.junit.rules.TemporaryFolder;
-
 import java.io.IOException;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 
 public class AsciidoctorTestObserver {
 
-    @Inject @ApplicationScoped
+    @Inject
+    @ApplicationScoped
     private InstanceProducer<ScopedAsciidoctor> scopedAsciidoctor;
 
-    @Inject @ApplicationScoped
+    @Inject
+    @ApplicationScoped
     private InstanceProducer<ScopedTemporaryFolder> scopedTemporaryFolder;
 
-    @Inject @ApplicationScoped
+    @Inject
+    @ApplicationScoped
     private InstanceProducer<ClasspathResources> classpathResourcesInstanceProducer;
 
-
     public void beforeTestClassCreateScopedResourceHolder(@Observes(precedence = 100) BeforeClass beforeClass) {
-        scopedAsciidoctor.set(new ScopedAsciidoctor());
-        scopedTemporaryFolder.set(new ScopedTemporaryFolder());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void beforeTestClassCreateSharedAsciidoctorInstance(@Observes(precedence = -100) BeforeClass beforeClass) {
-        if (isSharedInstanceRequired(beforeClass.getTestClass().getJavaClass(), AsciidoctorJRuby.class)) {
-            scopedAsciidoctor.get().setSharedAsciidoctor(
-                    AsciidoctorJRuby.Factory.create());
-        } else if (isSharedInstanceRequired(beforeClass.getTestClass().getJavaClass(), Asciidoctor.class)) {
-            scopedAsciidoctor.get().setSharedAsciidoctor(
-                    Asciidoctor.Factory.create());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void beforeTestClassCreateSharedTemporaryFolder(@Observes(precedence = -100) BeforeClass beforeClass) throws IOException {
-        if (isSharedInstanceRequired(beforeClass.getTestClass().getJavaClass(), TemporaryFolder.class)) {
-            TemporaryFolder temporaryFolder = new TemporaryFolder();
-            temporaryFolder.create();
-            scopedTemporaryFolder.get().setSharedTemporaryFolder(temporaryFolder);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void beforeTestClassCreateClasspathResources(@Observes BeforeClass beforeClass) {
-        ClasspathResources classpathResources = new ClasspathResources(beforeClass.getTestClass().getJavaClass());
-        classpathResourcesInstanceProducer.set(classpathResources);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
     public void beforeTestCreateUnsharedAsciidoctorInstance(@Observes(precedence = 5) Before before) {
-
-        if (isUnsharedInstanceRequired(before.getTestClass().getJavaClass(), AsciidoctorJRuby.class)
-                || isUnsharedInstanceRequired(before.getTestMethod(), Asciidoctor.class)) {
-            scopedAsciidoctor.get().setUnsharedAsciidoctor(
-                    AsciidoctorJRuby.Factory.create());
-        } else if (isUnsharedInstanceRequired(before.getTestClass().getJavaClass(), Asciidoctor.class)
-                || isUnsharedInstanceRequired(before.getTestMethod(), Asciidoctor.class)) {
-            scopedAsciidoctor.get().setUnsharedAsciidoctor(
-                    Asciidoctor.Factory.create());
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void beforeTestCreateUnsharedTemporaryFolder(@Observes(precedence = 5) Before before) throws IOException {
-
-        if (isUnsharedInstanceRequired(before.getTestClass().getJavaClass(), TemporaryFolder.class)
-                || isUnsharedInstanceRequired(before.getTestMethod(), TemporaryFolder.class)) {
-            TemporaryFolder temporaryFolder = new TemporaryFolder();
-            temporaryFolder.create();
-            scopedTemporaryFolder.get().setUnsharedTemporaryFolder(
-                    temporaryFolder);
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void afterTestShutdownUnsharedAsciidoctorInstance(@Observes After after) {
-        Asciidoctor asciidoctor = scopedAsciidoctor.get().getUnsharedAsciidoctor();
-        if (asciidoctor != null) {
-            asciidoctor.shutdown();
-            scopedAsciidoctor.get().setUnsharedAsciidoctor(null);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void afterTestShutdownUnsharedTemporaryFolderInstance(@Observes After after) {
-        TemporaryFolder temporaryFolder = scopedTemporaryFolder.get().getUnsharedTemporaryFolder();
-        if (temporaryFolder != null) {
-            temporaryFolder.delete();
-            scopedTemporaryFolder.get().setUnsharedTemporaryFolder(null);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void afterTestClassShutdownSharedAsciidoctorInstance(@Observes AfterClass afterClass) {
-        Asciidoctor asciidoctor = scopedAsciidoctor.get().getSharedAsciidoctor();
-        if (asciidoctor != null) {
-            asciidoctor.shutdown();
-            scopedAsciidoctor.get().setSharedAsciidoctor(null);
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void afterTestClassShutdownSharedTemporaryFolderInstance(@Observes AfterClass afterClass) {
-        TemporaryFolder temporaryFolder = scopedTemporaryFolder.get().getSharedTemporaryFolder();
-        if (temporaryFolder != null) {
-            temporaryFolder.delete();
-            scopedTemporaryFolder.get().setSharedTemporaryFolder(null);
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean isSharedInstanceRequired(Class<?> testClass, Class<?> resourceClass) {
@@ -134,8 +86,7 @@ public class AsciidoctorTestObserver {
     private boolean isUnsharedInstanceRequired(Class<?> testClass, Class<?> resourceClass) {
         for (Field f : SecurityActions.getFieldsWithAnnotation(testClass, ArquillianResource.class)) {
             ArquillianResource arquillianResource = SecurityActions.getAnnotation(f, ArquillianResource.class);
-            if (f.getType() == resourceClass &&
-                    (arquillianResource.value() == ArquillianResource.class || arquillianResource.value() == Unshared.class)) {
+            if (f.getType() == resourceClass && (arquillianResource.value() == ArquillianResource.class || arquillianResource.value() == Unshared.class)) {
                 return true;
             }
         }
@@ -145,10 +96,8 @@ public class AsciidoctorTestObserver {
     private boolean isSharedInstanceRequired(Method testMethod, Class<?> resourceClass) {
         for (int i = 0; i < testMethod.getParameterTypes().length; i++) {
             if (testMethod.getParameterTypes()[i] == resourceClass) {
-                ArquillianResource arquillianResource =
-                        AnnotationUtils.filterAnnotation(testMethod.getParameterAnnotations()[i], ArquillianResource.class);
-                if (arquillianResource != null
-                        && arquillianResource.value() == Unshared.class) {
+                ArquillianResource arquillianResource = AnnotationUtils.filterAnnotation(testMethod.getParameterAnnotations()[i], ArquillianResource.class);
+                if (arquillianResource != null && arquillianResource.value() == Unshared.class) {
                     return true;
                 }
             }
@@ -156,15 +105,12 @@ public class AsciidoctorTestObserver {
         return false;
     }
 
-
     private boolean isUnsharedInstanceRequired(Method testMethod, Class<?> resourceClass) {
         for (int i = 0; i < testMethod.getParameterTypes().length; i++) {
             if (testMethod.getParameterTypes()[i] == resourceClass) {
-                ArquillianResource arquillianResource =
-                        AnnotationUtils.filterAnnotation(testMethod.getParameterAnnotations()[i], ArquillianResource.class);
-                if (arquillianResource != null &&
-                        (arquillianResource.value() == ArquillianResource.class // Default value is ArquillianResoure.class is Unshared
-                                || arquillianResource.value() == Unshared.class)) {
+                ArquillianResource arquillianResource = AnnotationUtils.filterAnnotation(testMethod.getParameterAnnotations()[i], ArquillianResource.class);
+                if (arquillianResource != null && (// Default value is ArquillianResoure.class is Unshared
+                arquillianResource.value() == ArquillianResource.class || arquillianResource.value() == Unshared.class)) {
                     return true;
                 }
             }

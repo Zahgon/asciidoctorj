@@ -8,7 +8,6 @@ import org.jruby.RubyString;
 import org.jruby.RubySymbol;
 import org.jruby.javasupport.JavaEmbedUtils;
 import org.jruby.runtime.builtin.IRubyObject;
-
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
@@ -55,84 +54,68 @@ public class RubyHashMapDecorator implements Map<String, Object> {
 
     @Override
     public int size() {
-        return createJavaMap().size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isEmpty() {
-        return size() == 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean containsKey(Object key) {
-        if (!(key instanceof String)) {
-            return false;
-        }
-        return rubyHash.containsKey(coerceKey((String) key));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean containsValue(Object value) {
-        return rubyHash.containsValue(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object get(Object key) {
-        if (!(key instanceof String)) {
-            return false;
-        }
-        Object value = rubyHash.get(coerceKey((String) key));
-        return convertRubyValue(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object put(String key, Object value) {
-        Object oldValue = get(key);
-        rubyHash.put(coerceKey(key), convertJavaValue(value));
-        return oldValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object remove(Object key) {
-        if (!(key instanceof String)) {
-            return null;
-        }
-        Object oldValue = get(key);
-        rubyHash.remove(coerceKey((String) key));
-        return convertRubyValue(oldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void putAll(Map<? extends String, ?> m) {
-        for (Map.Entry<? extends String, ?> entry: m.entrySet()) {
-            put(entry.getKey(), entry.getValue());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void clear() {
-        rubyHash.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<String> keySet() {
-        return createJavaMap().keySet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Collection<Object> values() {
-        return createJavaMap().values();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<Entry<String, Object>> entrySet() {
-        return createJavaMap().entrySet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Map<String, Object> createJavaMap() {
         Map<String, Object> copy = new HashMap<String, Object>();
         Set<Entry<Object, Object>> rubyEntrySet = rubyHash.entrySet();
-        for (Map.Entry<Object, Object> o: rubyEntrySet) {
+        for (Map.Entry<Object, Object> o : rubyEntrySet) {
             String key = null;
             Object value;
             Object rubyKey = o.getKey();
@@ -161,7 +144,6 @@ public class RubyHashMapDecorator implements Map<String, Object> {
             return null;
         } else if (rubyValue instanceof IRubyObject) {
             IRubyObject rubyObject = (IRubyObject) rubyValue;
-
             if (RubyClass.KindOf.DEFAULT_KIND_OF.isKindOf(rubyObject, getAbstractNodeClass())) {
                 return NodeConverter.createASTNode(rubyObject);
             }
@@ -194,6 +176,6 @@ public class RubyHashMapDecorator implements Map<String, Object> {
     }
 
     RubyHash getRubyHash() {
-        return rubyHash;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

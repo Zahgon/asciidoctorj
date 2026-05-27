@@ -19,11 +19,10 @@ public class HighlightResult {
     }
 
     public String getHighlightedSource() {
-        return highlightedSource;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getLineOffset() {
-        return lineOffset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

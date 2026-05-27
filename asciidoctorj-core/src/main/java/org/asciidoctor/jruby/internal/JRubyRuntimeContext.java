@@ -12,7 +12,6 @@ import org.jruby.runtime.builtin.IRubyObject;
  *
  * @author alex
  * @author Robert
- *
  */
 public class JRubyRuntimeContext {
 
@@ -20,24 +19,10 @@ public class JRubyRuntimeContext {
     }
 
     public static Ruby get(Asciidoctor asciidoctor) {
-        if (!(asciidoctor instanceof JRubyAsciidoctor)) {
-            throw new IllegalArgumentException(
-                    "Expected a " + JRubyAsciidoctor.class.getName() + "instead of " + asciidoctor);
-        }
-        return ((JRubyAsciidoctor) asciidoctor).getRubyRuntime();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Ruby get(ContentNode node) {
-        if (node instanceof IRubyObject) {
-            return ((IRubyObject) node).getRuntime();
-        } else if (node instanceof RubyObjectHolderProxy) {
-            return ((RubyObjectHolderProxy) node).__ruby_object().getRuntime();
-        } else if (node instanceof ContentNodeImpl) {
-            IRubyObject nodeDelegate = ((ContentNodeImpl) node).getRubyObject();
-            return nodeDelegate.getRuntime();
-        } else {
-            throw new IllegalArgumentException("Don't know what to with a " + node);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

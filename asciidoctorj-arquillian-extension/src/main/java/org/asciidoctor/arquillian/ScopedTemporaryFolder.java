@@ -9,18 +9,18 @@ public class ScopedTemporaryFolder {
     private TemporaryFolder unsharedTemporaryFolder;
 
     public TemporaryFolder getSharedTemporaryFolder() {
-        return sharedTemporaryFolder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSharedTemporaryFolder(TemporaryFolder sharedTemporaryFolder) {
-        this.sharedTemporaryFolder = sharedTemporaryFolder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TemporaryFolder getUnsharedTemporaryFolder() {
-        return unsharedTemporaryFolder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setUnsharedTemporaryFolder(TemporaryFolder unsharedTemporaryFolder) {
-        this.unsharedTemporaryFolder = unsharedTemporaryFolder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -14,23 +14,21 @@ public class ListImpl extends StructuralNodeImpl implements List {
 
     @Override
     public java.util.List<StructuralNode> getItems() {
-        RubyArray rubyBlocks = (RubyArray) getRubyProperty("items");
-        return new RubyBlockListDecorator<>(rubyBlocks);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasItems() {
-        return getBoolean("items?");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String convert() {
-        return getString("convert");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public java.util.List<StructuralNode> getBlocks() {
-        RubyArray rubyBlocks = (RubyArray) getRubyProperty("blocks");
-        return new RubyBlockListDecorator<>(rubyBlocks);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

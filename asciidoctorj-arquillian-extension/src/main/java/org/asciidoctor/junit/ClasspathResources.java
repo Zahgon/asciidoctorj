@@ -22,17 +22,11 @@ public class ClasspathResources implements TestRule {
     }
 
     protected void before(Class<?> clazz) {
-        classpathHelper = new ClasspathHelper(clazz);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Statement apply(final Statement base, final Description description) {
-        return new Statement() {
-            @Override
-            public void evaluate() throws Throwable {
-                before(description.getTestClass());
-                base.evaluate();
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -6,32 +6,11 @@ import java.util.List;
 
 public final class Extensions {
 
-    private Extensions() {}
+    private Extensions() {
+    }
 
     public static <T> Constructor<T> findConstructorWithMostMatchingArguments(Class<T> clazz, Object... args) {
-        int numberOfMatchingArguments = -1;
-        Constructor<?> bestConstructor = null;
-        for (Constructor<?> constructor : clazz.getConstructors()) {
-            int currentNumberOfArguments = constructor.getParameterTypes().length;
-            if (currentNumberOfArguments > numberOfMatchingArguments && isConstructorCandidate(constructor, args)) {
-                numberOfMatchingArguments = currentNumberOfArguments;
-                bestConstructor = constructor;
-            }
-        }
-        if (bestConstructor != null) {
-            return (Constructor<T>) bestConstructor;
-        } else {
-            List<Class<?>> expectedTypes = new ArrayList<Class<?>>(args.length);
-            for (Object arg : args) {
-                if (arg == null) {
-                    expectedTypes.add(Void.class);
-                } else {
-                    expectedTypes.add(arg.getClass());
-                }
-            }
-            throw new IllegalArgumentException(
-                "Extension class " + clazz.getName() + " does not provide a constructor accepting " + expectedTypes);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static boolean isConstructorCandidate(Constructor<?> constructor, Object... args) {

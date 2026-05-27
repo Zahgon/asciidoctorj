@@ -11,7 +11,6 @@ public class SeverityConverter extends EnumConverter<Severity> {
 
     @Override
     public Severity convert(String argument) {
-        return super.convert(argument.toUpperCase());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

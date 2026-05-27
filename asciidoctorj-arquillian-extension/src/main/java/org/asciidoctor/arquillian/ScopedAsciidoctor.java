@@ -9,19 +9,18 @@ public class ScopedAsciidoctor {
     private Asciidoctor unsharedAsciidoctor;
 
     public void setSharedAsciidoctor(Asciidoctor sharedAsciidoctor) {
-        this.sharedAsciidoctor = sharedAsciidoctor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Asciidoctor getSharedAsciidoctor() {
-        return sharedAsciidoctor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setUnsharedAsciidoctor(Asciidoctor unsharedAsciidoctor) {
-        this.unsharedAsciidoctor = unsharedAsciidoctor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Asciidoctor getUnsharedAsciidoctor() {
-        return unsharedAsciidoctor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

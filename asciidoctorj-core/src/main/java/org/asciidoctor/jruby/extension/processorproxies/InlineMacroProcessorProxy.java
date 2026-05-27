@@ -14,7 +14,6 @@ import org.jruby.runtime.Block;
 import org.jruby.runtime.Helpers;
 import org.jruby.runtime.ThreadContext;
 import org.jruby.runtime.builtin.IRubyObject;
-
 import java.lang.reflect.InvocationTargetException;
 
 public class InlineMacroProcessorProxy extends AbstractMacroProcessorProxy<InlineMacroProcessor> {
@@ -30,102 +29,20 @@ public class InlineMacroProcessorProxy extends AbstractMacroProcessorProxy<Inlin
     }
 
     public static RubyClass register(final JRubyAsciidoctor asciidoctor, final Class<? extends InlineMacroProcessor> inlineMacroProcessor) {
-        RubyClass rubyClass = ProcessorProxyUtil.defineProcessorClass(asciidoctor.getRubyRuntime(), SUPER_CLASS_NAME, new JRubyAsciidoctorObjectAllocator(asciidoctor) {
-            @Override
-            public IRubyObject allocate(Ruby runtime, RubyClass klazz) {
-                return new InlineMacroProcessorProxy(asciidoctor, klazz, inlineMacroProcessor);
-            }
-        });
-
-        applyAnnotations(inlineMacroProcessor, rubyClass);
-
-        ProcessorProxyUtil.defineAnnotatedMethods(rubyClass, InlineMacroProcessorProxy.class);
-        return rubyClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static RubyClass register(final JRubyAsciidoctor asciidoctor, final InlineMacroProcessor inlineMacroProcessor) {
-        RubyClass rubyClass = ProcessorProxyUtil.defineProcessorClass(asciidoctor.getRubyRuntime(), SUPER_CLASS_NAME, new JRubyAsciidoctorObjectAllocator(asciidoctor) {
-            @Override
-            public IRubyObject allocate(Ruby runtime, RubyClass klazz) {
-                return new InlineMacroProcessorProxy(asciidoctor, klazz, inlineMacroProcessor);
-            }
-        });
-
-        applyAnnotations(inlineMacroProcessor.getClass(), rubyClass);
-
-        ProcessorProxyUtil.defineAnnotatedMethods(rubyClass, InlineMacroProcessorProxy.class);
-        return rubyClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @JRubyMethod(name = "initialize", required = 1, optional = 1)
     public IRubyObject initialize(ThreadContext context, IRubyObject[] args) throws NoSuchMethodException, IllegalAccessException, InvocationTargetException, InstantiationException {
-        String explicitMacroName = RubyUtils.rubyToJava(getRuntime(), args[0], String.class);
-
-        if (getProcessor() != null) {
-            // Instance was created in Java and has options set, so we pass these
-            // instead of those passed by asciidoctor
-
-            // If options contains a String with a Regexp create the RubyRegexp from it
-            RubyHash rubyConfig = RubyHashUtil.convertMapToRubyHashWithSymbols(getRuntime(), getProcessor().getConfig());
-            Object regexp = getProcessor().getConfig().get("regexp");
-            if (regexp instanceof CharSequence) {
-                RubySymbol regexpSymbol = RubySymbol.newSymbol(getRuntime(), "regexp");
-                rubyConfig.put(regexpSymbol, convertRegexp(getRuntime(), (CharSequence) regexp));
-            }
-
-            String macroName = explicitMacroName != null ? explicitMacroName : getProcessor().getName();
-
-            Helpers.invokeSuper(
-                    context,
-                    this,
-                    getMetaClass(),
-                    METHOD_NAME_INITIALIZE,
-                    new IRubyObject[]{
-                            JavaEmbedUtils.javaToRuby(getRuntime(), macroName),
-                            rubyConfig},
-                    Block.NULL_BLOCK);
-
-            if (explicitMacroName != null) {
-                getProcessor().setName(explicitMacroName);
-            } else if (getProcessor().getName() == null) {
-                RubyHash config = (RubyHash) this.callMethod(context, "config");
-                Object rubyName = config.get(context.getRuntime().newSymbol("name"));
-                if (rubyName != null) {
-                    getProcessor().setName(rubyName.toString());
-                }
-            }
-
-            // The Ruby initialize method may have changed the config, therefore copy it back
-            // because the accessor is routed to the Java Processor.config
-            getProcessor().updateConfig(new RubyHashMapDecorator((RubyHash) getInstanceVariable(MEMBER_NAME_CONFIG)));
-        } else {
-            // First create only the instance passing in the block name
-            setProcessor(instantiateProcessor(explicitMacroName));
-
-            getProcessor().setName(explicitMacroName);
-
-            // Then create the config hash that may contain config options defined in the Java constructor
-            RubyHash config = RubyHashUtil.convertMapToRubyHashWithSymbols(context.getRuntime(), getProcessor().getConfig());
-
-            // Initialize the Ruby part and pass in the config options
-            Helpers.invokeSuper(context, this, getMetaClass(), METHOD_NAME_INITIALIZE, new IRubyObject[] {args[0], config}, Block.NULL_BLOCK);
-
-            // Reset the Java config options to the decorated Ruby hash, so that Java and Ruby work on the same config map
-            getProcessor().setConfig(new RubyHashMapDecorator((RubyHash) getInstanceVariable(MEMBER_NAME_CONFIG)));
-        }
-
-        finalizeJavaConfig();
-
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @JRubyMethod(name = "process", required = 3)
     public IRubyObject process(ThreadContext context, IRubyObject parent, IRubyObject target, IRubyObject attributes) {
-        Object o = getProcessor().process(
-                (StructuralNode) NodeConverter.createASTNode(parent),
-                RubyUtils.rubyToJava(getRuntime(), target, String.class),
-                new RubyAttributesMapDecorator((RubyHash) attributes));
-        return convertProcessorResult(o);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

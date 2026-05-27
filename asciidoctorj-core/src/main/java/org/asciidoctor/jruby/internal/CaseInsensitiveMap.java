@@ -7,9 +7,9 @@ import java.util.Set;
 
 /**
  * Create case insensitive wrapper map for attributes handling.
- * 
+ *
  * @author marek
- * 
+ *
  * @param <K>
  * @param <V>
  */
@@ -27,76 +27,61 @@ public class CaseInsensitiveMap<K extends String, V> implements Map<K, V> {
 
     @Override
     public void clear() {
-        map.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean containsKey(Object key) {
-        if (key instanceof String) {
-            return map.containsKey(((String) key).toLowerCase());
-        } else {
-            return map.containsKey(key);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean containsValue(Object value) {
-        return map.containsValue(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<java.util.Map.Entry<K, V>> entrySet() {
-        return map.entrySet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public V get(Object key) {
-        if (key instanceof String) {
-            return map.get(((String) key).toLowerCase());
-        } else {
-            return map.get(key);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isEmpty() {
-        return map.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<K> keySet() {
-        return map.keySet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public V put(K key, V value) {
-        return map.put((K) key.toLowerCase(), value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void putAll(Map<? extends K, ? extends V> m) {
-        for (Entry<? extends String, ? extends V> entry : m.entrySet()) {
-            map.put((K) entry.getKey().toLowerCase(), entry.getValue());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public V remove(Object key) {
-        if (key instanceof String) {
-            return map.remove(((String) key).toLowerCase());
-        } else {
-            return map.remove(key);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int size() {
-        return map.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Collection<V> values() {
-        return map.values();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

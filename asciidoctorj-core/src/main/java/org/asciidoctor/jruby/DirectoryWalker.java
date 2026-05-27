@@ -10,6 +10,6 @@ public interface DirectoryWalker extends Iterable<File> {
 
     @Override
     default Iterator<File> iterator() {
-        return scan().iterator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

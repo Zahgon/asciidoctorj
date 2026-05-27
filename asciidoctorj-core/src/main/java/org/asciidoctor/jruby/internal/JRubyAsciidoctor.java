@@ -22,7 +22,6 @@ import org.jruby.*;
 import org.jruby.exceptions.RaiseException;
 import org.jruby.javasupport.JavaEmbedUtils;
 import org.jruby.runtime.builtin.IRubyObject;
-
 import java.io.*;
 import java.util.*;
 import java.util.logging.Logger;
@@ -48,38 +47,36 @@ public class JRubyAsciidoctor implements AsciidoctorJRuby, LogHandler {
 
     private JRubyAsciidoctor(final Ruby rubyRuntime) {
         this.rubyRuntime = rubyRuntime;
-
         InputStream inputStream = getClass().getResourceAsStream("asciidoctorclass.rb");
         final String script = IOUtils.readFull(inputStream);
         this.rubyRuntime.evalScriptlet(script);
-
         this.rubyGemsPreloader = new RubyGemsPreloader(this.rubyRuntime);
         this.logHandlers.add(new JULLogHandler());
         RubyOutputStreamWrapper.createOutputStreamWrapperClass(this.rubyRuntime);
     }
 
     public static JRubyAsciidoctor create() {
-        return create((String) null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static JRubyAsciidoctor create(String gemPath) {
-        return processRegistrations(createJRubyAsciidoctorInstance(Collections.singletonMap(GEM_PATH, gemPath), new ArrayList<>(), null));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static JRubyAsciidoctor create(List<String> loadPaths) {
-        return processRegistrations(createJRubyAsciidoctorInstance(null, loadPaths, null));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static JRubyAsciidoctor create(ClassLoader classloader) {
-        return processRegistrations(createJRubyAsciidoctorInstance(null, new ArrayList<>(), classloader));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static JRubyAsciidoctor create(ClassLoader classloader, String gemPath) {
-        return processRegistrations(createJRubyAsciidoctorInstance(Collections.singletonMap(GEM_PATH, gemPath), new ArrayList<>(), classloader));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static JRubyAsciidoctor create(List<String> loadPaths, String gemPath) {
-        return processRegistrations(createJRubyAsciidoctorInstance(Collections.singletonMap(GEM_PATH, gemPath), loadPaths, null));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static JRubyAsciidoctor processRegistrations(JRubyAsciidoctor asciidoctor) {
@@ -87,9 +84,7 @@ public class JRubyAsciidoctor implements AsciidoctorJRuby, LogHandler {
         registerConverters(asciidoctor);
         registerSyntaxHighlighters(asciidoctor);
         registerLogHandlers(asciidoctor);
-
         JavaLogger.install(asciidoctor.getRubyRuntime(), asciidoctor);
-
         return asciidoctor;
     }
 
@@ -116,13 +111,11 @@ public class JRubyAsciidoctor implements AsciidoctorJRuby, LogHandler {
 
     private static Ruby createRubyRuntime(Map<String, String> environmentVars, List<String> loadPaths, ClassLoader classloader) {
         Map<String, String> env = environmentVars != null ? new HashMap<>(environmentVars) : new HashMap<>();
-
         RubyInstanceConfig config = createOptimizedConfiguration();
         if (classloader != null) {
             config.setLoader(classloader);
         }
         injectEnvironmentVariables(config, env);
-
         return JavaEmbedUtils.initialize(loadPaths, config);
     }
 
@@ -137,25 +130,21 @@ public class JRubyAsciidoctor implements AsciidoctorJRuby, LogHandler {
 
     @Override
     public void close() {
-        if (rubyRuntime != null) {
-            rubyRuntime.tearDown();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void registerLogHandler(final LogHandler logHandler) {
-        if (!this.logHandlers.contains(logHandler)) {
-            this.logHandlers.add(logHandler);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void unregisterLogHandler(final LogHandler logHandler) {
-        this.logHandlers.remove(logHandler);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Ruby getRubyRuntime() {
-        return rubyRuntime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private List<String> convertAllFiles(Options options, final Iterable<File> asciidoctorFiles) {
@@ -171,55 +160,50 @@ public class JRubyAsciidoctor implements AsciidoctorJRuby, LogHandler {
 
     @Override
     public void requireLibrary(String... library) {
-        requireLibraries(Arrays.asList(library));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void requireLibraries(Collection<String> libraries) {
-        if (libraries != null) {
-            for (String library : libraries) {
-                RubyUtils.requireLibrary(rubyRuntime, library);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JavaExtensionRegistry javaExtensionRegistry() {
-        return new JavaExtensionRegistryImpl(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public RubyExtensionRegistry rubyExtensionRegistry() {
-        return new RubyExtensionRegistryImpl(rubyRuntime);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JavaConverterRegistry javaConverterRegistry() {
-        return new JavaConverterRegistryImpl(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SyntaxHighlighterRegistry syntaxHighlighterRegistry() {
-        return new SyntaxHighlighterRegistryImpl(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void unregisterAllExtensions() {
-        getExtensionsModule().callMethod("unregister_all");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void shutdown() {
-        this.rubyRuntime.tearDown();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String asciidoctorVersion() {
-        return RubyUtils.rubyToJava(rubyRuntime, getAsciidoctorModule().getConstant("VERSION"), String.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private RubyModule getExtensionsModule() {
-        return getAsciidoctorModule()
-                .defineOrGetModuleUnder("Extensions");
+        return getAsciidoctorModule().defineOrGetModuleUnder("Extensions");
     }
 
     private RubyModule getAsciidoctorModule() {
@@ -227,92 +211,31 @@ public class JRubyAsciidoctor implements AsciidoctorJRuby, LogHandler {
     }
 
     public <T> T convert(String content, Map<String, Object> options, Class<T> expectedResult) {
-
-        this.rubyGemsPreloader.preloadRequiredLibraries(options);
-
-        if (containsAttributeWithValue(options, Attributes.SOURCE_HIGHLIGHTER, "pygments")) {
-            logger.fine("In order to use Pygments with Asciidoctor, you need to install Pygments (and Python, if you don't have it yet). Read https://docs.asciidoctor.org/asciidoctor/latest/syntax-highlighting/pygments.");
-        }
-
-        String currentDirectory = rubyRuntime.getCurrentDirectory();
-
-        if (options.containsKey(Options.BASEDIR)) {
-            rubyRuntime.setCurrentDirectory((String) options.get(Options.BASEDIR));
-        }
-
-        final Object toFileOption = options.get(Options.TO_FILE);
-        if (toFileOption instanceof OutputStream) {
-            options.put(Options.TO_FILE, RubyOutputStreamWrapper.wrap(getRubyRuntime(), (OutputStream) toFileOption));
-        }
-
-        RubyHash rubyHash = RubyHashUtil.convertMapToRubyHashWithSymbols(rubyRuntime, options);
-
-        try {
-
-            IRubyObject object = getAsciidoctorModule().callMethod("convert",
-                    Optional.ofNullable(content).map(rubyRuntime::newString).orElse(null), rubyHash);
-            return adaptReturn(object, expectedResult);
-        } catch (RaiseException e) {
-            logger.severe(e.getException().getClass().getCanonicalName());
-            throw new AsciidoctorCoreException(e);
-        } finally {
-            // we restore current directory to its original value.
-            rubyRuntime.setCurrentDirectory(currentDirectory);
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean containsAttributeWithValue(Map<String, Object> options, String attributeName, String attributeValue) {
-        return Optional.ofNullable((Map<String, String>) options.get(Options.ATTRIBUTES))
-                .map(attributes -> attributes.get(attributeName))
-                .map(value -> value.equals(attributeValue))
-                .orElse(Boolean.FALSE);
+        return Optional.ofNullable((Map<String, String>) options.get(Options.ATTRIBUTES)).map(attributes -> attributes.get(attributeName)).map(value -> value.equals(attributeValue)).orElse(Boolean.FALSE);
     }
 
     @Override
     public String convert(String content, Options options) {
-        return convert(content, options, String.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T convert(String content, Options options, Class<T> expectedResult) {
-        return convert(content, options.map(), expectedResult);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void convert(Reader contentReader, Writer rendererWriter, Options options) throws IOException {
-        final String content = IOUtils.readFull(contentReader);
-        final String renderedContent = convert(content, options);
-        IOUtils.writeFull(rendererWriter, renderedContent);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // @Override
     public <T> T convertFile(File file, Map<String, Object> options, Class<T> expectedResult) {
-
-        this.rubyGemsPreloader.preloadRequiredLibraries(options);
-
-        String currentDirectory = rubyRuntime.getCurrentDirectory();
-
-
-        final Object toFileOption = options.get(Options.TO_FILE);
-        if (toFileOption instanceof OutputStream) {
-            options.put(Options.TO_FILE, RubyOutputStreamWrapper.wrap(getRubyRuntime(), (OutputStream) toFileOption));
-        }
-
-        RubyHash rubyHash = RubyHashUtil.convertMapToRubyHashWithSymbols(rubyRuntime, options);
-
-        try {
-            IRubyObject object = getAsciidoctorModule().callMethod("convert_file",
-                    rubyRuntime.newString(file.toString()), rubyHash);
-            return adaptReturn(object, expectedResult);
-        } catch (RaiseException e) {
-            logger.severe(e.getMessage());
-
-            throw new AsciidoctorCoreException(e);
-        } finally {
-            // we restore current directory to its original value.
-            rubyRuntime.setCurrentDirectory(currentDirectory);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private <T> T adaptReturn(IRubyObject object, Class<T> expectedType) {
@@ -332,48 +255,42 @@ public class JRubyAsciidoctor implements AsciidoctorJRuby, LogHandler {
 
     @Override
     public String convertFile(File file, Options options) {
-        return convertFile(file, options, String.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T convertFile(File file, Options options, Class<T> expectedResult) {
-        return convertFile(file, options.map(), expectedResult);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String[] convertDirectory(Iterable<File> directoryWalker, Options options) {
-        List<String> asciidoctorContent = convertAllFiles(options, directoryWalker);
-        return asciidoctorContent.toArray(new String[0]);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String[] convertFiles(Collection<File> asciidoctorFiles, Options options) {
-        List<String> asciidoctorContent = convertAllFiles(options, asciidoctorFiles);
-        return asciidoctorContent.toArray(new String[0]);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Document load(String content, Options options) {
-        RubyHash rubyHash = RubyHashUtil.convertMapToRubyHashWithSymbols(rubyRuntime, options.map());
-        return (Document) NodeConverter.createASTNode(getAsciidoctorModule().callMethod("load",
-                Optional.ofNullable(content).map(rubyRuntime::newString).orElse(null), rubyHash));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Document loadFile(File file, Options options) {
-        RubyHash rubyHash = RubyHashUtil.convertMapToRubyHashWithSymbols(rubyRuntime, options.map());
-        return (Document) NodeConverter.createASTNode(getAsciidoctorModule().callMethod("load_file",
-                rubyRuntime.newString(file.getAbsolutePath()), rubyHash));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ExtensionGroup createGroup() {
-        return createGroup(UUID.randomUUID().toString());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ExtensionGroup createGroup(String groupName) {
-        return new ExtensionGroupImpl(groupName, this, getExtensionGroupClass());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private RubyClass getExtensionGroupClass() {
@@ -385,8 +302,6 @@ public class JRubyAsciidoctor implements AsciidoctorJRuby, LogHandler {
 
     @Override
     public void log(LogRecord logRecord) {
-        for (LogHandler logHandler : logHandlers) {
-            logHandler.log(logRecord);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

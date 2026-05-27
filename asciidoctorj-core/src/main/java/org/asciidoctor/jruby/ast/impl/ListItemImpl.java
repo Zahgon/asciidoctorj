@@ -11,26 +11,26 @@ public class ListItemImpl extends StructuralNodeImpl implements ListItem {
 
     @Override
     public String getMarker() {
-        return getString("marker");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getText() {
-        return getString("text");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getSource() {
-        return getString("@text");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setSource(String source) {
-        setString("@text", source);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasText() {
-        return getBoolean("text?");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

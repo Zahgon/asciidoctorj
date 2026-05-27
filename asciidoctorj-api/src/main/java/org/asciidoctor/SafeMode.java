@@ -1,9 +1,7 @@
 package org.asciidoctor;
 
 /**
- * 
  * @author lordofthejars
- *
  */
 public enum SafeMode {
 
@@ -43,16 +41,10 @@ public enum SafeMode {
     }
 
     public int getLevel() {
-        return level;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static final SafeMode safeMode(int level) {
-        switch(level) {
-            case 0: return UNSAFE;
-            case 1: return SAFE;
-            case 10: return SERVER;
-            default: return SECURE;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

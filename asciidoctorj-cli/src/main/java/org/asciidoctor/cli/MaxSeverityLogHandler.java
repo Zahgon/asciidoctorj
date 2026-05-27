@@ -10,12 +10,10 @@ public class MaxSeverityLogHandler implements LogHandler {
 
     @Override
     public void log(LogRecord logRecord) {
-        if (this.maxSeverity.compareTo(logRecord.getSeverity()) < 0) {
-            this.maxSeverity = logRecord.getSeverity();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Severity getMaxSeverity() {
-        return this.maxSeverity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

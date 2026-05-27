@@ -12,27 +12,49 @@ import java.util.*;
 public class Options {
 
     public static final String IN_PLACE = "in_place";
+
     public static final String WARNINGS = "warnings";
+
     public static final String TIMINGS = "timings";
+
     public static final String ATTRIBUTES = "attributes";
+
     public static final String TEMPLATE_DIRS = "template_dirs";
+
     public static final String TEMPLATE_ENGINE = "template_engine";
+
     public static final String TO_FILE = "to_file";
+
     public static final String TO_DIR = "to_dir";
+
     public static final String MKDIRS = "mkdirs";
+
     public static final String SAFE = "safe";
+
     public static final String SOURCEMAP = "sourcemap";
+
     public static final String STANDALONE = "standalone";
+
     public static final String ERUBY = "eruby";
+
     public static final String CATALOG_ASSETS = "catalog_assets";
+
     public static final String COMPACT = "compact";
+
     public static final String BACKEND = "backend";
+
     public static final String DOCTYPE = "doctype";
+
     public static final String BASEDIR = "base_dir";
+
     public static final String TRACE = "trace";
+
     public static final String TEMPLATE_CACHE = "template_cache";
+
     public static final String SOURCE = "source";
+
     public static final String PARSE = "parse";
+
     public static final String PARSE_HEADER_ONLY = "parse_header_only";
 
     private final Map<String, Object> options = new HashMap<>();
@@ -44,19 +66,19 @@ public class Options {
      * @return Empty OptionsBuilder instance.
      */
     public static OptionsBuilder builder() {
-        return new OptionsBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setInPlace(boolean inPlace) {
-        this.options.put(IN_PLACE, inPlace);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAttributes(Attributes attributes) {
-        this.options.put(ATTRIBUTES, attributes.map());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAttributes(Map<String, Object> attributes) {
-        this.options.put(ATTRIBUTES, attributes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -69,21 +91,15 @@ public class Options {
      *                   otherwise is <code>false</code>.
      */
     public void setStandalone(boolean standalone) {
-        this.options.put(STANDALONE, standalone);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTemplateDirs(String... templateDirs) {
-
-        if (!this.options.containsKey(TEMPLATE_DIRS)) {
-            this.options.put(TEMPLATE_DIRS, new ArrayList<>());
-        }
-
-        List<Object> allTemplateDirs = (List<Object>) this.options.get(TEMPLATE_DIRS);
-        allTemplateDirs.addAll(Arrays.asList(templateDirs));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTemplateEngine(String templateEngine) {
-        this.options.put(TEMPLATE_ENGINE, templateEngine);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -92,14 +108,13 @@ public class Options {
      * @param toFile The path to the output file. If the path is not absolute, it is
      *               interpreted relative to what was set via {@link #setToDir(String)}}
      *               or {@link #setBaseDir(String)}}, in that order.
-     *
      */
     public void setToFile(String toFile) {
-        this.options.put(TO_FILE, toFile);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setToStream(OutputStream toStream) {
-        this.options.put(TO_FILE, toStream);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -110,18 +125,17 @@ public class Options {
      *               <code>false</code>, return output as a string without any header or
      *               footer. The default header and footer visibility can be overridden
      *               using {@link #setStandalone(boolean)}.
-     *
      */
     public void setToFile(boolean toFile) {
-        this.options.put(TO_FILE, toFile);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setToDir(String toDir) {
-        this.options.put(TO_DIR, toDir);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMkDirs(boolean mkDirs) {
-        this.options.put(MKDIRS, mkDirs);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -131,7 +145,7 @@ public class Options {
      *            enum.
      */
     public void setSafe(SafeMode safeMode) {
-        this.options.put(SAFE, safeMode.getLevel());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -141,11 +155,11 @@ public class Options {
      *            value.
      */
     public void setSourcemap(boolean sourcemap) {
-        this.options.put(SOURCEMAP, sourcemap);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setEruby(String eruby) {
-        this.options.put(ERUBY, eruby);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -155,27 +169,27 @@ public class Options {
      *            value.
      */
     public void setCatalogAssets(boolean catalogAssets) {
-        this.options.put(CATALOG_ASSETS, catalogAssets);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCompact(boolean compact) {
-        this.options.put(COMPACT, compact);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setBackend(String backend) {
-        this.options.put(BACKEND, backend);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDocType(String docType) {
-        this.options.put(DOCTYPE, docType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setBaseDir(String baseDir) {
-        this.options.put(BASEDIR, baseDir);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTemplateCache(boolean templateCache) {
-        this.options.put(TEMPLATE_CACHE, templateCache);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -185,15 +199,15 @@ public class Options {
      *            value.
      */
     public void setParse(boolean parse) {
-        this.options.put(PARSE, parse);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setParseHeaderOnly(boolean parseHeaderOnly) {
-        this.options.put(PARSE_HEADER_ONLY, parseHeaderOnly);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setOption(String optionName, Object optionValue) {
-        this.options.put(optionName, optionValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -203,5 +217,4 @@ public class Options {
     public Map<String, Object> map() {
         return this.options;
     }
-
 }

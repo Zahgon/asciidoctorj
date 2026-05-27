@@ -7,9 +7,11 @@ import org.jruby.javasupport.JavaEmbedUtils;
 public class ImageReferenceImpl implements ImageReference {
 
     private static final String IMAGESDIR_KEY_NAME = "imagesdir";
+
     private static final String TARGET_KEY_NAME = "target";
 
     private final String target;
+
     private final String imagesdir;
 
     private ImageReferenceImpl(String target, String imagesdir) {
@@ -18,9 +20,7 @@ public class ImageReferenceImpl implements ImageReference {
     }
 
     static ImageReference getInstance(RubyStruct rubyStruct) {
-        final String target = (String) aref(rubyStruct, TARGET_KEY_NAME);
-        final String imagesdir = (String) aref(rubyStruct, IMAGESDIR_KEY_NAME);
-        return new ImageReferenceImpl(target, imagesdir);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static Object aref(RubyStruct s, String key) {
@@ -29,11 +29,11 @@ public class ImageReferenceImpl implements ImageReference {
 
     @Override
     public String getTarget() {
-        return target;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getImagesdir() {
-        return imagesdir;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

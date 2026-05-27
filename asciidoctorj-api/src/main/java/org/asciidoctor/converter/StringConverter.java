@@ -17,8 +17,6 @@ public abstract class StringConverter extends AbstractConverter<String> {
 
     @Override
     public void write(String output, OutputStream out) throws IOException {
-        if (output != null) {
-            out.write(output.getBytes(Charset.forName("UTF-8")));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

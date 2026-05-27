@@ -5,7 +5,6 @@ import org.asciidoctor.extension.PreprocessorReader;
 import org.asciidoctor.jruby.ast.impl.NodeConverter;
 import org.jruby.RubyHash;
 import org.jruby.runtime.builtin.IRubyObject;
-
 import java.util.Map;
 
 public class PreprocessorReaderImpl extends ReaderImpl implements PreprocessorReader {
@@ -16,15 +15,11 @@ public class PreprocessorReaderImpl extends ReaderImpl implements PreprocessorRe
 
     @Override
     public void pushInclude(String data, String file, String path, int lineNumber, Map<String, Object> attributes) {
-        RubyHash attributeHash = RubyHash.newHash(getRuntime());
-        attributeHash.putAll(attributes);
-
-        getRubyProperty("push_include", data, file, path, lineNumber, attributes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Document getDocument() {
-        return (Document) NodeConverter.createASTNode(getRubyProperty("document"));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

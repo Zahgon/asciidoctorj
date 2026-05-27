@@ -11,39 +11,36 @@ public class SectionImpl extends StructuralNodeImpl implements Section {
 
     @Override
     public int getIndex() {
-        return getInt("index");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getNumeral() {
-        return getString("numeral");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getSectionName() {
-        return getString("sectname");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isSpecial() {
-        return getBoolean("special");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isNumbered() {
-        // Not always an actual boolean, but coercing when object and non-null is enough:
-        // https://github.com/asciidoctor/asciidoctorj/issues/1122
-        return getBoolean("numbered");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getSectnum() {
-        return getString("sectnum");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getSectnum(String delimiter) {
-        return getString("sectnum", new Object[]{delimiter});
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

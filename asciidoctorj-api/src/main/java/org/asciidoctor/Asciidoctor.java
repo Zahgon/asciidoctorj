@@ -8,7 +8,6 @@ import org.asciidoctor.extension.JavaExtensionRegistry;
 import org.asciidoctor.extension.RubyExtensionRegistry;
 import org.asciidoctor.log.LogHandler;
 import org.asciidoctor.syntaxhighlighter.SyntaxHighlighterRegistry;
-
 import java.io.File;
 import java.io.IOException;
 import java.io.Reader;
@@ -70,8 +69,7 @@ public interface Asciidoctor extends AutoCloseable {
      * @throws IOException if an error occurs while writing rendered content, this
      *                     exception is thrown.
      */
-    void convert(Reader contentReader, Writer rendererWriter, Options options)
-            throws IOException;
+    void convert(Reader contentReader, Writer rendererWriter, Options options) throws IOException;
 
     /**
      * Parse the AsciiDoc source input into a Document {@link Document} and
@@ -221,7 +219,6 @@ public interface Asciidoctor extends AutoCloseable {
      */
     String asciidoctorVersion();
 
-
     /**
      * Factory for creating a new instance of Asciidoctor interface.
      */
@@ -237,30 +234,7 @@ public interface Asciidoctor extends AutoCloseable {
          * Ruby calls.
          */
         public static Asciidoctor create() {
-            ServiceLoader<Asciidoctor> asciidoctorImpls = ServiceLoader.load(Asciidoctor.class);
-            Iterator<Asciidoctor> iterator = asciidoctorImpls.iterator();
-            if (!iterator.hasNext()) {
-                asciidoctorImpls = ServiceLoader.load(Asciidoctor.class, Factory.class.getClassLoader());
-                iterator = asciidoctorImpls.iterator();
-            }
-            if (iterator.hasNext()) {
-                Asciidoctor impl = iterator.next();
-                List<Asciidoctor> remainingImpls = new ArrayList<>();
-                while (iterator.hasNext()) {
-                    remainingImpls.add(iterator.next());
-                }
-                if (!remainingImpls.isEmpty()) {
-                    remainingImpls.add(0, impl);
-                    String remainingImplNames = remainingImpls
-                            .stream()
-                            .map(asciidoctor -> asciidoctor.getClass().getName())
-                            .collect(Collectors.joining(",", "[", "]"));
-                    throw new RuntimeException(String.format("Found multiple Asciidoctor implementations in the classpath: %s", remainingImplNames));
-                }
-                return impl;
-            } else {
-                throw new RuntimeException("Unable to find an implementation of Asciidoctor in the classpath (using ServiceLoader)");
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -281,7 +255,7 @@ public interface Asciidoctor extends AutoCloseable {
      * @return Document of given content.
      */
     Document loadFile(File file, Options options);
-    
+
     /**
      * Register a {@link LogHandler} to capture Asciidoctor message records.
      *
@@ -297,14 +271,11 @@ public interface Asciidoctor extends AutoCloseable {
     void unregisterLogHandler(LogHandler logHandler);
 
     default <T> T unwrap(Class<T> clazz) {
-        if (clazz.isAssignableFrom(getClass())) {
-            return clazz.cast(this);
-        }
-        throw new IllegalArgumentException("Cannot unwrap to " + clazz.getName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default void close() {
-        // no-op
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

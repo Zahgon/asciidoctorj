@@ -12,3 +12,8 @@ target/
 
 # Strange directories that IntelliJ seems to create now 
 out/
+
+.aider*
+logs/
+.commit0_scripts/
+.github/workflows/

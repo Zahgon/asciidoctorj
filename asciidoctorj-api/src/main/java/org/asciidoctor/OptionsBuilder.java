@@ -18,14 +18,13 @@ public class OptionsBuilder {
 
     /**
      * Sets backend option.
-     * 
+     *
      * @param backend
      *            value.
      * @return this instance.
      */
     public OptionsBuilder backend(String backend) {
-        this.options.setBackend(backend);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -38,20 +37,18 @@ public class OptionsBuilder {
      * @return this instance.
      */
     public OptionsBuilder docType(String docType) {
-        this.options.setDocType(docType);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Sets in place attribute.
-     * 
+     *
      * @param inPlace
      *            value.
      * @return this instance.
      */
     public OptionsBuilder inPlace(boolean inPlace) {
-        this.options.setInPlace(inPlace);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -65,126 +62,113 @@ public class OptionsBuilder {
      * @return this instance.
      */
     public OptionsBuilder standalone(boolean standalone) {
-        this.options.setStandalone(standalone);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Sets template directories.
-     * 
+     *
      * @param templateDirs
      *            directories where templates are stored.
      * @return this instance.
      */
     public OptionsBuilder templateDirs(File... templateDirs) {
-        for (File templateDir : templateDirs) {
-            this.options.setTemplateDirs(templateDir.getAbsolutePath());
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Sets the template engine.
-     * 
+     *
      * @param templateEngine
      *            used to render the document.
      * @return this instance.
      */
     public OptionsBuilder templateEngine(String templateEngine) {
-        this.options.setTemplateEngine(templateEngine);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Sets if Asciidoctor should use template cache or not.
-     * 
+     *
      * @param templateCache
      *            true if template cache is required, false otherwise.
      * @return this instance.
      */
     public OptionsBuilder templateCache(boolean templateCache) {
-        this.options.setTemplateCache(templateCache);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Sets attributes used for rendering input.
-     * 
+     *
      * @param attributes
      *            map.
      * @return this instance.
      */
     public OptionsBuilder attributes(Attributes attributes) {
-        this.options.setAttributes(attributes);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Sets to file value. This toggles writing output to a file or returning output
      * as a string. If writing to a string, the header and footer are omitted from the
      * output by default.
-     * 
+     *
      * @param toFile
      *            <code>true</code> to write output to a file, <code>false</code>
      *            to write output to a string.
      * @return this instance.
      */
     public OptionsBuilder toFile(boolean toFile) {
-        this.options.setToFile(toFile);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Sets to file value. This is the destination file name.
-     * 
+     *
      * @param toFile
      *            name of output file.
      * @return this instance.
      */
     public OptionsBuilder toFile(File toFile) {
-        this.options.setToFile(toFile.getPath());
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public OptionsBuilder toStream(OutputStream toStream) {
-        this.options.setToStream(toStream);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Sets to dir value. This is the destination directory.
-     * 
+     *
      * @param directory
      *            where output is generated.
      * @return this instance.
      */
     public OptionsBuilder toDir(File directory) {
-        this.options.setToDir(directory.getPath());
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Sets if asciidoctor should create output directory if it does not exist or not.
-     * 
+     *
      * @param mkDirs
      *            true if directory must be created, false otherwise.
      * @return this instance.
      */
     public OptionsBuilder mkDirs(boolean mkDirs) {
-        this.options.setMkDirs(mkDirs);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Sets the safe mode.
-     * 
+     *
      * @param safeMode
      *            to run asciidoctor.
      * @return this instance.
      */
     public OptionsBuilder safe(SafeMode safeMode) {
-        this.options.setSafe(safeMode);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -196,20 +180,18 @@ public class OptionsBuilder {
      * @return this instance.
      */
     public OptionsBuilder sourcemap(boolean sourcemap) {
-        this.options.setSourcemap(sourcemap);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Sets eruby implementation.
-     * 
+     *
      * @param eruby
      *            implementation.
      * @return this instance.
      */
     public OptionsBuilder eruby(String eruby) {
-        this.options.setEruby(eruby);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -223,20 +205,18 @@ public class OptionsBuilder {
      * @return this instance.
      */
     public OptionsBuilder catalogAssets(boolean catalogAssets) {
-        this.options.setCatalogAssets(catalogAssets);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Compact the output removing blank lines.
-     * 
+     *
      * @param compact
      *            value.
      * @return this instance.
      */
     public OptionsBuilder compact(boolean compact) {
-        this.options.setCompact(compact);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -248,25 +228,23 @@ public class OptionsBuilder {
      * @return this instance.
      */
     public OptionsBuilder parse(boolean parse) {
-        this.options.setParse(parse);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Sets parse header only falg.
-     * 
+     *
      * @param parseHeaderOnly
      *            value.
      * @return this instance.
      */
     public OptionsBuilder parseHeaderOnly(boolean parseHeaderOnly) {
-        this.options.setParseHeaderOnly(parseHeaderOnly);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Sets a custom or unlisted option.
-     * 
+     *
      * @param option
      *            name.
      * @param value
@@ -274,20 +252,18 @@ public class OptionsBuilder {
      * @return this instance.
      */
     public OptionsBuilder option(String option, Object value) {
-        this.options.setOption(option, value);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Sets base dir for working directory.
-     * 
+     *
      * @param baseDir
      *            working directory.
      * @return this instance.
      */
     public OptionsBuilder baseDir(File baseDir) {
-        this.options.setBaseDir(baseDir.getPath());
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -296,7 +272,6 @@ public class OptionsBuilder {
      * @return options instance.
      */
     public Options build() {
-        return this.options;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -12,22 +12,16 @@ import org.jruby.runtime.builtin.IRubyObject;
  */
 public class NodeCache {
 
-
     private static final String ASCIIDOCTORJ_CACHE = "asciidoctorj_cache";
 
     private static final String KEY_AST_NODE = "asciidoctorj_node";
 
     private final RubyHash cache;
+
     private Ruby runtime;
 
     public static NodeCache get(IRubyObject rubyObject) {
-
-        RubyHash cache = (RubyHash) rubyObject.getInstanceVariables().getInstanceVariable(ASCIIDOCTORJ_CACHE);
-        if (cache == null) {
-            cache = RubyHash.newHash(rubyObject.getRuntime());
-            rubyObject.getInstanceVariables().setInstanceVariable(ASCIIDOCTORJ_CACHE, cache);
-        }
-        return new NodeCache(cache);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private NodeCache(RubyHash cache) {
@@ -36,15 +30,14 @@ public class NodeCache {
     }
 
     public ContentNode getASTNode() {
-        ContentNode astNode = (ContentNode) cache.get(getRuntime().newSymbol(KEY_AST_NODE));
-        return astNode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setASTNode(ContentNode astNode) {
-        cache.put(getRuntime().newSymbol(KEY_AST_NODE), astNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     Ruby getRuntime() {
-        return cache.getRuntime();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

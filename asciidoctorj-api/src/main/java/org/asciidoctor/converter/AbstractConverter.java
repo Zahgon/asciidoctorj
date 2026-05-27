@@ -3,7 +3,6 @@ package org.asciidoctor.converter;
 import org.asciidoctor.log.LogHandler;
 import org.asciidoctor.log.LogRecord;
 import org.asciidoctor.log.Logging;
-
 import java.util.Map;
 
 /**
@@ -29,32 +28,30 @@ public abstract class AbstractConverter<T> implements Converter<T>, OutputFormat
 
     @Override
     public Map<String, Object> getOptions() {
-        return options;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getBackend() {
-        return backend;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getOutfileSuffix() {
-        return outfilesuffix;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setOutfileSuffix(String outfilesuffix) {
-        this.outfilesuffix = outfilesuffix;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void log(LogRecord logRecord) {
-        if (logHandler != null) {
-            logHandler.log(logRecord);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setLogHandler(LogHandler logHandler) {
-        this.logHandler = logHandler;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

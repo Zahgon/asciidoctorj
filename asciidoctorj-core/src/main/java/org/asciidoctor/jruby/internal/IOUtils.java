@@ -14,21 +14,14 @@ public class IOUtils {
     }
 
     public static String readFull(InputStream inputStream) {
-        try (Scanner scanner = new Scanner(inputStream).useDelimiter("\\A")) {
-            return scanner.next();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String readFull(Reader reader) {
-        Objects.requireNonNull(reader, "reader");
-        try (Scanner scanner = new Scanner(reader).useDelimiter("\\A")) {
-            return scanner.next();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void writeFull(Writer writer, String content) throws IOException {
-        writer.append(content);
-        writer.flush();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

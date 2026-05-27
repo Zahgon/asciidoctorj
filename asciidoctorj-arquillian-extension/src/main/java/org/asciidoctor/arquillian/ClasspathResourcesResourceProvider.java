@@ -6,7 +6,6 @@ import org.jboss.arquillian.core.api.annotation.ApplicationScoped;
 import org.jboss.arquillian.core.api.annotation.Inject;
 import org.jboss.arquillian.test.api.ArquillianResource;
 import org.jboss.arquillian.test.spi.enricher.resource.ResourceProvider;
-
 import java.lang.annotation.Annotation;
 
 public class ClasspathResourcesResourceProvider implements ResourceProvider {
@@ -17,11 +16,11 @@ public class ClasspathResourcesResourceProvider implements ResourceProvider {
 
     @Override
     public boolean canProvide(Class<?> type) {
-        return type == ClasspathResources.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object lookup(ArquillianResource resource, Annotation... qualifiers) {
-        return classpathResourcesInstance.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

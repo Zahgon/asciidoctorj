@@ -6,9 +6,7 @@ import org.asciidoctor.ast.StructuralNode;
 import org.asciidoctor.jruby.internal.RubyBlockListDecorator;
 import org.jruby.RubyArray;
 import org.jruby.runtime.builtin.IRubyObject;
-
 import java.util.List;
-
 import static java.util.Collections.emptyList;
 
 public class DescriptionListImpl extends StructuralNodeImpl implements DescriptionList {
@@ -19,22 +17,21 @@ public class DescriptionListImpl extends StructuralNodeImpl implements Descripti
 
     @Override
     public java.util.List<DescriptionListEntry> getItems() {
-        RubyArray rubyBlocks = (RubyArray) getRubyProperty("items");
-        return new RubyBlockListDecorator<>(rubyBlocks);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasItems() {
-        return getBoolean("items?");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String convert() {
-        return getString("convert");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<StructuralNode> getBlocks() {
-        return emptyList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

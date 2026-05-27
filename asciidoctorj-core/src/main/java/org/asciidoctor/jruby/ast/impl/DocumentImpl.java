@@ -5,7 +5,6 @@ import org.asciidoctor.jruby.internal.RubyHashMapDecorator;
 import org.asciidoctor.jruby.internal.RubyHashUtil;
 import org.jruby.*;
 import org.jruby.runtime.builtin.IRubyObject;
-
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -18,76 +17,66 @@ public class DocumentImpl extends StructuralNodeImpl implements Document {
 
     @Override
     public String getSource() {
-        return getString("source");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<String> getSourceLines() {
-        return getList("source_lines", String.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isBasebackend(String backend) {
-        return getBoolean("basebackend?", backend);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<Object, Object> getOptions() {
-        return RubyHashUtil.convertRubyHashMapToMap((RubyHash) getRubyProperty("options"));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Title getStructuredDoctitle() {
-        Ruby runtime = getRubyObject().getRuntime();
-        RubyHash options = RubyHash.newHash(runtime);
-        RubySymbol partitioned = RubySymbol.newSymbol(runtime, "partition");
-        options.put(partitioned, RubyBoolean.newBoolean(runtime, true));
-
-        Object doctitle = getRubyProperty("doctitle", options);
-
-        return toJava((IRubyObject) doctitle, Title.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getDoctitle() {
-        return getString("doctitle");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Author> getAuthors() {
-        return getList("authors", RubyStruct.class)
-                .stream()
-                .map(AuthorImpl::getInstance)
-                .collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getAndIncrementCounter(String name) {
-        return getInt("counter", name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getAndIncrementCounter(String name, int initialValue) {
-        return getInt("counter", name, initialValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isSourcemap() {
-        return getBoolean("sourcemap");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setSourcemap(boolean state) {
-        setBoolean("sourcemap", state);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Catalog getCatalog() {
-        return new CatalogImpl(new RubyHashMapDecorator((RubyHash) getProperty("catalog")));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RevisionInfo getRevisionInfo() {
-        return RevisionInfoImpl.getInstance(getAttributes());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
